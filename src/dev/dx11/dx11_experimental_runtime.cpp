@@ -13,6 +13,9 @@
 #include <atomic>
 #include <cstring>
 #include <limits>
+#include <unordered_map>
+#include <memory>
+#include <mutex>
 #include <vector>
 
 #include "addon_shared.hpp"
@@ -33,7 +36,20 @@ std::atomic<std::uint64_t> g_replaced_draws{0}, g_unmatched_draws{0};
 std::atomic<std::uint64_t> g_deferred_draws{0}, g_destroyed{0};
 
 constexpr std::size_t kMaxShaderBytes = 64 * 1024 * 1024;
+constexpr std::size_t kMaxCacheEntries = 16384;
 thread_local std::vector<std::uint8_t> g_pending_patched, g_pending_original;
+
+using Digest = std::array<std::uint32_t, 4>;
+struct DigestHash {
+  std::size_t operator()(const Digest& value) const noexcept {
+    std::size_t result = 1469598103934665603ull;
+    for (const auto word : value) result = (result ^ word) * 1099511628211ull;
+    return result;
+  }
+};
+std::mutex g_cache_mutex;
+std::unordered_map<Digest, std::shared_ptr<const std::vector<std::uint8_t>>, DigestHash> g_cache;
+std::atomic<std::uint64_t> g_cache_hits{0}, g_analyzed{0};
 
 struct InternalEvent {
   bool previous = g_dev_runtime_internal_pipeline_event;
@@ -90,11 +106,10 @@ bool PatchMin(std::vector<std::uint8_t>& bytes, const dxbc::Program& program,
   return true;
 }
 
-bool Prepare(const shader_desc& original, std::vector<std::uint8_t>& output) {
-  output.assign(static_cast<const std::uint8_t*>(original.code),
-      static_cast<const std::uint8_t*>(original.code) + original.code_size);
+bool Analyze(std::vector<std::uint8_t>& output) {
   const auto parsed = dxbc::ParseProgram(output);
   if (!parsed.program) return false;
+  if (parsed.program->immediate_constants.size() != 9) return false;
   const auto graph = dxbc::BuildFlowGraph(*parsed.program);
   if (!graph.error.empty()) return false;
   std::vector<std::size_t> sites;
@@ -109,8 +124,36 @@ bool Prepare(const shader_desc& original, std::vector<std::uint8_t>& output) {
   if (sites.empty()) return false;
   for (const auto site : sites) if (!PatchMin(output, *parsed.program, site)) return false;
   ComputeHashRetail(output.data() + 20, static_cast<UINT32>(output.size() - 20), output.data() + 4);
-  ++g_matched;
   return true;
+}
+
+bool Prepare(const shader_desc& original, std::vector<std::uint8_t>& output) {
+  const auto* bytes = static_cast<const std::uint8_t*>(original.code);
+  if (original.code_size < 20) return false;
+  Digest digest{};
+  std::memcpy(digest.data(), bytes + 4, sizeof(digest));
+  {
+    std::lock_guard lock(g_cache_mutex);
+    if (const auto it = g_cache.find(digest); it != g_cache.end()) {
+      ++g_cache_hits;
+      if (!it->second) return false;
+      output = *it->second;
+      ++g_matched;
+      return true;
+    }
+  }
+  ++g_analyzed;
+  output.assign(bytes, bytes + original.code_size);
+  const bool matched = Analyze(output);
+  {
+    std::lock_guard lock(g_cache_mutex);
+    if (g_cache.size() < kMaxCacheEntries)
+      g_cache.emplace(digest, matched
+          ? std::make_shared<const std::vector<std::uint8_t>>(output)
+          : std::shared_ptr<const std::vector<std::uint8_t>>{});
+  }
+  if (matched) ++g_matched;
+  return matched;
 }
 
 
@@ -270,6 +313,10 @@ void DrawDx11ExperimentalRuntimeOverlay() {
       static_cast<unsigned long long>(g_replaced_draws.load()),
       static_cast<unsigned long long>(g_unmatched_draws.load()),
       static_cast<unsigned long long>(g_deferred_draws.load()));
+  ImGui::Text("analyzed=%llu cache hits=%llu cached=%llu",
+      static_cast<unsigned long long>(g_analyzed.load()),
+      static_cast<unsigned long long>(g_cache_hits.load()),
+      [] { std::lock_guard lock(g_cache_mutex); return static_cast<unsigned long long>(g_cache.size()); }());
   ImGui::Text("destruction events=%llu", static_cast<unsigned long long>(g_destroyed.load()));
   ImGui::TextDisabled("Patched at shader creation. Per-draw work only while disabled.");
 }
