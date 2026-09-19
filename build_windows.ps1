@@ -185,7 +185,8 @@ $testTargets = @(
     'dx11_replacement_state_tests',
     'dxbc_program_tests',
     'dxbc_data_flow_tests',
-    'dxbc_fade_evidence_tests'
+    'dxbc_fade_evidence_tests',
+    'dxbc_fade_patch_tests'
 )
 
 Write-Host 'Compiling Release test targets...'

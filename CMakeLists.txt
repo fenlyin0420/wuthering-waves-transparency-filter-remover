@@ -279,6 +279,7 @@ if(WIN32)
       src/dx11/dxbc_data_flow.cpp
       src/dx11/dxbc_value_slice.cpp
       src/dx11/dxbc_fade_evidence.cpp
+      src/dx11/dxbc_fade_patch.cpp
       "${DXC_INCLUDE_DIR}/../lib/DxilHash/DxilHash.cpp")
     target_include_directories(dxbc_analysis PUBLIC src PRIVATE "${DXC_INCLUDE_DIR}")
       target_compile_definitions(dxbc_analysis PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
@@ -302,6 +303,12 @@ if(WIN32)
     target_compile_definitions(dxbc_fade_evidence_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
     target_link_libraries(dxbc_fade_evidence_tests PRIVATE dxbc_analysis)
     add_test(NAME dxbc_fade_evidence_tests COMMAND dxbc_fade_evidence_tests)
+
+    add_executable(dxbc_fade_patch_tests tests/dx11/test_dxbc_fade_patch.cpp)
+    target_include_directories(dxbc_fade_patch_tests PRIVATE tests "${DXC_INCLUDE_DIR}")
+    target_compile_definitions(dxbc_fade_patch_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_link_libraries(dxbc_fade_patch_tests PRIVATE dxbc_analysis d3d11)
+    add_test(NAME dxbc_fade_patch_tests COMMAND dxbc_fade_patch_tests)
 
     add_executable(dxbc_corpus_audit EXCLUDE_FROM_ALL tools/dx11/dxbc_corpus_audit.cpp)
     target_compile_definitions(dxbc_corpus_audit PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)

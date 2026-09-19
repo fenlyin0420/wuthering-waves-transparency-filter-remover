@@ -5,8 +5,6 @@
 
 #include <Windows.h>
 #include <imgui.h>
-#include <dxc/DxilHash/DxilHash.h>
-#include <dxc/Support/d3d12TokenizedProgramFormat.hpp>
 
 #include <algorithm>
 #include <array>
@@ -19,8 +17,7 @@
 #include <vector>
 
 #include "addon_shared.hpp"
-#include "dx11/dxbc_fade_evidence.hpp"
-#include "dx11/dxbc_program.hpp"
+#include "dx11/dxbc_fade_patch.hpp"
 #include "dev/dev_runtime.hpp"
 #include "dev/dx11/dx11_replacement_state.hpp"
 
@@ -57,76 +54,6 @@ struct InternalEvent {
   ~InternalEvent() { g_dev_runtime_internal_pipeline_event = previous; }
 };
 
-std::uint32_t Read32(const std::uint8_t* data) {
-  std::uint32_t value = 0;
-  std::memcpy(&value, data, sizeof(value));
-  return value;
-}
-
-void Write32(std::uint8_t* data, std::uint32_t value) {
-  std::memcpy(data, &value, sizeof(value));
-}
-
-bool PatchMin(std::vector<std::uint8_t>& bytes, const dxbc::Program& program,
-    std::size_t instruction) {
-  const auto it = std::find_if(program.instructions.begin(), program.instructions.end(),
-      [instruction](const auto& value) { return value.offset == instruction; });
-  if (it == program.instructions.end() || it->word_count != 9 ||
-      it->opcode != D3D10_SB_OPCODE_MIN || it->operands.size() != 3)
-    return false;
-  const auto at = program.shader_offset + it->offset;
-  if (at + 36 > bytes.size()) return false;
-  std::array<std::uint64_t, 2> address{};
-  for (std::size_t i = 1; i < 3; ++i) {
-    const auto& source = it->operands[i];
-    if (source.type != D3D10_SB_OPERAND_TYPE_CONSTANT_BUFFER || source.indices.size() != 2 ||
-        source.selection != 2 || !source.indices[0].relative.empty() ||
-        !source.indices[1].relative.empty())
-      return false;
-    if (source.indices[0].immediate != it->operands[1].indices[0].immediate) return false;
-    address[i - 1] = source.indices[1].immediate * 16 + source.swizzle[0] * 4;
-  }
-  if (address[0] == address[1]) return false;
-  const auto* words = bytes.data() + at;
-  if (Read32(words) != (ENCODE_D3D10_SB_TOKENIZED_INSTRUCTION_LENGTH(9) | D3D10_SB_OPCODE_MIN)) return false;
-  Write32(bytes.data() + at, ENCODE_D3D10_SB_TOKENIZED_INSTRUCTION_LENGTH(8) | D3D10_SB_OPCODE_MIN);
-  if (address[0] < address[1]) {
-    const std::array<std::uint32_t, 3> retained{
-        Read32(words + 24), Read32(words + 28), Read32(words + 32)};
-    Write32(bytes.data() + at + 12, 0x00004001);
-    Write32(bytes.data() + at + 16, 0x3f800000);
-    for (std::size_t i = 0; i < retained.size(); ++i)
-      Write32(bytes.data() + at + 20 + i * 4, retained[i]);
-  } else {
-    Write32(bytes.data() + at + 24, 0x00004001);
-    Write32(bytes.data() + at + 28, 0x3f800000);
-  }
-  Write32(bytes.data() + at + 32,
-      ENCODE_D3D10_SB_TOKENIZED_INSTRUCTION_LENGTH(1) | D3D10_SB_OPCODE_NOP);
-  return true;
-}
-
-bool Analyze(std::vector<std::uint8_t>& output) {
-  const auto parsed = dxbc::ParseProgram(output);
-  if (!parsed.program) return false;
-  if (!dxbc::MayContainFadeEvidence(*parsed.program)) return false;
-  const auto graph = dxbc::BuildFlowGraph(*parsed.program);
-  if (!graph.error.empty()) return false;
-  std::vector<std::size_t> sites;
-  for (const auto& evidence : dxbc::AnalyzeFadeEvidence(*parsed.program, graph))
-    if (evidence.rejection.empty() && evidence.coverage_shape_verified && evidence.source_slice_complete &&
-        evidence.consumer_slice_complete && evidence.constant_min_instructions.size() == 1 &&
-        evidence.constant_min_instructions.front() < parsed.program->instructions.size()) {
-      sites.push_back(parsed.program->instructions[evidence.constant_min_instructions.front()].offset);
-    }
-  std::sort(sites.begin(), sites.end());
-  sites.erase(std::unique(sites.begin(), sites.end()), sites.end());
-  if (sites.empty()) return false;
-  for (const auto site : sites) if (!PatchMin(output, *parsed.program, site)) return false;
-  ComputeHashRetail(output.data() + 20, static_cast<UINT32>(output.size() - 20), output.data() + 4);
-  return true;
-}
-
 bool Prepare(const shader_desc& original, std::vector<std::uint8_t>& output) {
   const auto* bytes = static_cast<const std::uint8_t*>(original.code);
   if (original.code_size < 20) return false;
@@ -143,8 +70,9 @@ bool Prepare(const shader_desc& original, std::vector<std::uint8_t>& output) {
     }
   }
   ++g_analyzed;
-  output.assign(bytes, bytes + original.code_size);
-  const bool matched = Analyze(output);
+  const auto patched = dxbc::PatchFadeEvidence({bytes, original.code_size});
+  const bool matched = patched.has_value();
+  if (matched) output = patched->bytecode;
   {
     std::lock_guard lock(g_cache_mutex);
     if (g_cache.size() < kMaxCacheEntries)
