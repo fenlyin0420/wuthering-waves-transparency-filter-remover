@@ -26,11 +26,13 @@ Words Negate(Words operand) {
   return operand;
 }
 
-Program Fixture(bool ambiguous = false) {
+Program Fixture(bool ambiguous = false, unsigned table_base = 0, bool unreachable_endif = false) {
   Code code;
   code.Add(D3D10_SB_OPCODE_DCL_INPUT_PS_SIV, {Destination(0, 3, 1), {D3D10_SB_NAME_POSITION}});
   code.words.push_back(D3D10_SB_OPCODE_CUSTOMDATA | (D3D10_SB_CUSTOMDATA_DCL_IMMEDIATE_CONSTANT_BUFFER << 11));
-  code.words.push_back(38);
+  code.words.push_back(2 + (table_base + 9) * 4);
+  for (unsigned i = 0; i < table_base; ++i)
+    code.words.insert(code.words.end(), {0x3f800000u, 0, 0, 0});
   for (float value : {0.f, 7.f / 9, 3.f / 9, 6.f / 9, 5.f / 9, 2.f / 9, 4.f / 9, 1.f / 9, 8.f / 9})
     code.words.insert(code.words.end(), {std::bit_cast<std::uint32_t>(value), 0, 0, 0});
   auto cb = Vector(0, {0, 1, 0, 0}, 8);
@@ -40,6 +42,13 @@ Program Fixture(bool ambiguous = false) {
   if (ambiguous) {
     code.Add(D3D10_SB_OPCODE_MIN, {Destination(1, 4), Constant(60, 2), Constant(60, 1)});
     code.Add(D3D10_SB_OPCODE_MIN, {Destination(1), Temp(1), Temp(1, 2)});
+  }
+  if (unreachable_endif) {
+    code.Add(D3D10_SB_OPCODE_LOOP);
+    code.Add(D3D10_SB_OPCODE_IF | D3D10_SB_INSTRUCTION_TEST_BOOLEAN_MASK, {Temp(9)});
+    code.Add(D3D10_SB_OPCODE_BREAK);
+    code.Add(D3D10_SB_OPCODE_ENDIF);
+    code.Add(D3D10_SB_OPCODE_ENDLOOP);
   }
   code.Add(D3D10_SB_OPCODE_LT, {Destination(1, 2), Literal(std::bit_cast<std::uint32_t>(0.3f)), Constant(58, 3)});
   code.Add(D3D10_SB_OPCODE_IF | D3D10_SB_INSTRUCTION_TEST_BOOLEAN_MASK, {Temp(1, 1)});
@@ -52,7 +61,7 @@ Program Fixture(bool ambiguous = false) {
   code.Add(D3D10_SB_OPCODE_IMAD, {Destination(4), Temp(4), Literal(3), Temp(4, 1)});
   code.Add(D3D10_SB_OPCODE_IMAX, {Destination(4), Temp(4), Literal()});
   code.Add(D3D10_SB_OPCODE_MAD | D3D10_SB_INSTRUCTION_SATURATE_MASK,
-      {Destination(5), Temp(1), Literal(0x40000000), {0x80d0900a, 0x41, 0, 0x0010000a, 4}});
+      {Destination(5), Temp(1), Literal(0x40000000), {0x80d0900a, 0x41, table_base, 0x0010000a, 4}});
   code.Add(D3D10_SB_OPCODE_ADD, {Destination(5), Temp(5), Literal(0x3ea87cf8)});
   code.Add(D3D10_SB_OPCODE_ENDIF);
   code.Add(D3D10_SB_OPCODE_MOVC, {Destination(6), Temp(1, 1), Temp(5), Literal(0x3f800000)});
@@ -165,6 +174,14 @@ int wmain(int argc, wchar_t** argv) {
   const auto shifted = Inspect(padded);
   CHECK(shifted.coverage_shape_verified && shifted.source_slice_complete &&
       shifted.consumer_slice_complete && shifted.rejection.empty());
+
+  for (const auto& shape : {Fixture(false, 3), Fixture(false, 0, true), Fixture(false, 3, true)}) {
+    const auto accepted = Inspect(shape);
+    CHECK(MayContainFadeEvidence(shape));
+    CHECK(accepted.coverage_shape_verified && accepted.source_slice_complete &&
+        accepted.consumer_slice_complete && accepted.rejection.empty());
+    CHECK(accepted.constant_min_instructions.size() == 1 && accepted.merge_instruction.has_value());
+  }
 
   const auto ambiguous = Inspect(Fixture(true));
   CHECK(ambiguous.coverage_shape_verified && ambiguous.source_slice_complete &&
