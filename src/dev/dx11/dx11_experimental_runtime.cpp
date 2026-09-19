@@ -34,7 +34,14 @@ std::atomic<std::uint64_t> g_deferred_draws{0}, g_destroyed{0};
 
 constexpr std::size_t kMaxShaderBytes = 64 * 1024 * 1024;
 constexpr std::size_t kMaxCacheEntries = 16384;
-thread_local std::vector<std::uint8_t> g_pending_patched, g_pending_original;
+
+struct PendingPatch {
+  std::uintptr_t device = 0;
+  std::vector<std::uint8_t> patched;
+  Dx11ReplacementState::Prepared recovery;
+};
+
+thread_local PendingPatch g_pending;
 
 using Digest = std::array<std::uint32_t, 4>;
 struct DigestHash {
@@ -85,10 +92,11 @@ bool Prepare(const shader_desc& original, std::vector<std::uint8_t>& output) {
 }
 
 
-bool OnCreate(device* owner, pipeline_layout, std::uint32_t count,
+bool OnCreate(device* owner, pipeline_layout layout, std::uint32_t count,
     const pipeline_subobject* subobjects) {
-  g_pending_original.clear();
-  if (g_dev_runtime_internal_pipeline_event || !g_enabled || !owner ||
+  if (g_dev_runtime_internal_pipeline_event) return false;
+  g_pending = {};
+  if (!g_enabled || !owner ||
       owner->get_api() != device_api::d3d11 || count != 1 || !subobjects ||
       subobjects[0].count != 1 ||
       subobjects[0].type != pipeline_subobject_type::pixel_shader || !subobjects[0].data)
@@ -98,50 +106,52 @@ bool OnCreate(device* owner, pipeline_layout, std::uint32_t count,
   try {
     std::vector<std::uint8_t> patched;
     if (!Prepare(desc, patched)) return false;
-    const auto* begin = static_cast<const std::uint8_t*>(desc.code);
-    g_pending_original.assign(begin, begin + desc.code_size);
-    g_pending_patched = std::move(patched);
-    desc.code = g_pending_patched.data();
-    desc.code_size = g_pending_patched.size();
+    auto recovery = g_replacements.PrepareWith(
+        [&](Dx11ReplacementState::Shader& shader) {
+          const pipeline_subobject original_subobject{
+              pipeline_subobject_type::pixel_shader, 1, &desc};
+          pipeline retained{};
+          {
+            InternalEvent internal;
+            if (!owner->create_pipeline(layout, 1, &original_subobject, &retained) ||
+                !retained.handle) return false;
+          }
+          if (retained.handle & 1) {
+            InternalEvent internal;
+            owner->destroy_pipeline(retained);
+            return false;
+          }
+          shader.Attach(reinterpret_cast<ID3D11PixelShader*>(retained.handle));
+          return true;
+        });
+    if (recovery.empty()) { ++g_failed; return false; }
+    PendingPatch pending;
+    pending.device = reinterpret_cast<std::uintptr_t>(owner);
+    pending.patched = std::move(patched);
+    pending.recovery = std::move(recovery);
+    g_pending = std::move(pending);
+    desc.code = g_pending.patched.data();
+    desc.code_size = g_pending.patched.size();
     return true;
   } catch (...) {
-    g_pending_original.clear();
+    g_pending = {};
     ++g_failed;
     return false;
   }
 }
 
-void OnInit(device* owner, pipeline_layout layout, std::uint32_t,
+void OnInit(device* owner, pipeline_layout, std::uint32_t,
     const pipeline_subobject*, pipeline application) {
-  std::vector<std::uint8_t> original;
-  original.swap(g_pending_original);
   if (g_dev_runtime_internal_pipeline_event || !g_enabled || !owner ||
-      owner->get_api() != device_api::d3d11 || !application.handle || original.empty()) return;
-  InternalEvent internal;
+      owner->get_api() != device_api::d3d11) return;
+  PendingPatch pending = std::move(g_pending);
+  g_pending = {};
+  if (!application.handle || pending.recovery.empty() ||
+      pending.device != reinterpret_cast<std::uintptr_t>(owner)) return;
   const Dx11ReplacementState::Key key{reinterpret_cast<std::uintptr_t>(owner),
       reinterpret_cast<ID3D11PixelShader*>(application.handle)};
-  g_replacements.Erase(key);
-  try {
-    shader_desc original_shader{};
-    original_shader.code = original.data();
-    original_shader.code_size = original.size();
-    const pipeline_subobject original_subobject{
-        pipeline_subobject_type::pixel_shader, 1, &original_shader};
-    pipeline retained{};
-    if (!owner->create_pipeline(layout, 1, &original_subobject, &retained) ||
-        !retained.handle) { ++g_failed; return; }
-    if (retained.handle & 1) {
-      owner->destroy_pipeline(retained);
-      ++g_failed;
-      return;
-    }
-    Dx11ReplacementState::Shader shader;
-    shader.Attach(reinterpret_cast<ID3D11PixelShader*>(retained.handle));
-    g_replacements.Set(key, std::move(shader));
-    ++g_created;
-  } catch (...) {
-    ++g_failed;
-  }
+  g_replacements.Publish(key, std::move(pending.recovery));
+  ++g_created;
 }
 
 void OnDestroy(device* owner, pipeline application) {

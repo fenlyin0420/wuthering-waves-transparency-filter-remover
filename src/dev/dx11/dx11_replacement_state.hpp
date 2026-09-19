@@ -6,8 +6,9 @@
 #include <d3d11.h>
 #include <wrl/client.h>
 #include <cstdint>
+#include <functional>
+#include <map>
 #include <mutex>
-#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -20,22 +21,42 @@ class Dx11ReplacementState {
     std::uintptr_t device;
     ID3D11PixelShader* original;
     bool operator==(const Key&) const = default;
-  };
-  struct Hash {
-    std::size_t operator()(const Key& key) const noexcept {
-      return std::hash<std::uintptr_t>{}(key.device) ^
-          (std::hash<ID3D11PixelShader*>{}(key.original) << 1);
+    bool operator<(const Key& other) const noexcept {
+      if (device != other.device) return device < other.device;
+      return std::less<ID3D11PixelShader*>{}(original, other.original);
     }
   };
 
-  void Set(Key key, Shader replacement) {
+  using Map = std::map<Key, Shader>;
+  using Prepared = Map::node_type;
+
+  Prepared Prepare(Shader replacement) {
+    Map staging;
+    const auto entry = staging.emplace(Key{}, std::move(replacement));
+    return staging.extract(entry.first);
+  }
+
+  template<class Factory>
+  Prepared PrepareWith(Factory&& factory) {
+    Shader replacement;
+    if (!std::forward<Factory>(factory)(replacement) || !replacement) return {};
+    return Prepare(std::move(replacement));
+  }
+
+  void Publish(Key key, Prepared prepared) noexcept {
+    if (prepared.empty()) return;
     Shader retired;
-    {
-      std::lock_guard lock(mutex_);
-      auto& value = shaders_[key];
-      retired.Swap(value);
-      value = std::move(replacement);
+    std::lock_guard lock(mutex_);
+    if (const auto it = shaders_.find(key); it != shaders_.end()) {
+      retired = std::move(it->second);
+      shaders_.erase(it);
     }
+    prepared.key() = key;
+    shaders_.insert(std::move(prepared));
+  }
+
+  void Set(Key key, Shader replacement) {
+    Publish(key, Prepare(std::move(replacement)));
   }
 
   Shader Find(Key key) const {
@@ -74,7 +95,7 @@ class Dx11ReplacementState {
 
  private:
   mutable std::mutex mutex_;
-  std::unordered_map<Key, Shader, Hash> shaders_;
+  Map shaders_;
 };
 
 template<class Draw>

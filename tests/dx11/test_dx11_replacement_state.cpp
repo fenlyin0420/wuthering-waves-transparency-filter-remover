@@ -34,7 +34,25 @@ int main() {
   };
   Dx11ReplacementState state;
   const Dx11ReplacementState::Key key{1, original.Get()};
-  state.Set(key, replacement);
+  bool failed_factory_called = false;
+  auto failed_preparation = state.PrepareWith(
+      [&](Dx11ReplacementState::Shader&) {
+        failed_factory_called = true;
+        return false;
+      });
+  CHECK(failed_factory_called && failed_preparation.empty() && !state.Find(key));
+  auto canceled = state.PrepareWith(
+      [&](Dx11ReplacementState::Shader& value) {
+        value = replacement;
+        return true;
+      });
+  CHECK(!canceled.empty() && !state.Find(key));
+  canceled = {};
+  CHECK(!state.Find(key));
+  auto prepared = state.Prepare(replacement);
+  CHECK(!prepared.empty() && !state.Find(key));
+  state.Publish(key, std::move(prepared));
+  CHECK(prepared.empty());
   context->PSSetShader(original.Get(), nullptr, 0);
   unsigned calls = 0;
   auto draw = [&](ID3D11DeviceContext* ctx) {
