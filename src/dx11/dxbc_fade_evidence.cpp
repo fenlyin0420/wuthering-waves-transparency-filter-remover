@@ -212,6 +212,10 @@ FadeEvidence Analyze(const Program& program, const FlowGraph& graph, std::size_t
 }
 }
 
+bool MayContainFadeEvidence(const Program& program) {
+  return program.immediate_constants.size() >= kThresholdTableRows;
+}
+
 std::vector<FadeEvidence> AnalyzeFadeEvidence(const Program& program, const FlowGraph& graph) {
   std::vector<FadeEvidence> result;
   for (std::size_t i = 0; i < program.instructions.size(); ++i) {

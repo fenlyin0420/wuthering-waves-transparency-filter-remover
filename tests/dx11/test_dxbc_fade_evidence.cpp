@@ -89,6 +89,7 @@ void CheckRealCorpus(const std::filesystem::path& directory) {
     const auto evidence = AnalyzeFadeEvidence(original, BuildFlowGraph(original));
     for (const auto& accepted : evidence) {
       if (!accepted.rejection.empty()) continue;
+      CHECK(MayContainFadeEvidence(original));
       ++positives;
       for (unsigned mutation = 0; mutation < 8; ++mutation) {
         auto changed = original;

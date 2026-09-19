@@ -25,6 +25,9 @@ struct FadeEvidence {
   std::string rejection;
 };
 
+constexpr std::size_t kThresholdTableRows = 9;
+
+bool MayContainFadeEvidence(const Program& program);
 std::vector<FadeEvidence> AnalyzeFadeEvidence(const Program& program, const FlowGraph& graph);
 
 }

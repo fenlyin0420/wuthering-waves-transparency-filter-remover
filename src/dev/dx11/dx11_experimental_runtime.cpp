@@ -109,7 +109,7 @@ bool PatchMin(std::vector<std::uint8_t>& bytes, const dxbc::Program& program,
 bool Analyze(std::vector<std::uint8_t>& output) {
   const auto parsed = dxbc::ParseProgram(output);
   if (!parsed.program) return false;
-  if (parsed.program->immediate_constants.size() != 9) return false;
+  if (!dxbc::MayContainFadeEvidence(*parsed.program)) return false;
   const auto graph = dxbc::BuildFlowGraph(*parsed.program);
   if (!graph.error.empty()) return false;
   std::vector<std::size_t> sites;
