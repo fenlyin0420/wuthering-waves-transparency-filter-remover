@@ -80,6 +80,19 @@ class Resolver {
     return result;
   }
 
+  std::vector<DefinitionIdentity> Reach(
+      std::size_t before, const Operand& operand, unsigned lane) {
+    Require(lane < 4 && before < predecessors_.size(), "Definition slice bounds");
+    Require(operand.type == D3D10_SB_OPERAND_TYPE_TEMP && operand.components == 4 &&
+        (operand.selection == 1 || operand.selection == 2) && Direct(operand, 1) &&
+        operand.indices[0].immediate < 4096, "Unsupported temporary source");
+    std::vector<DefinitionIdentity> result;
+    for (const auto& [instruction, destination] : Definitions(before,
+        static_cast<unsigned>(operand.indices[0].immediate), operand.swizzle[lane]))
+      result.push_back({instruction, destination, operand.swizzle[lane]});
+    return result;
+  }
+
  private:
   Node Make(ValueNode node) {
     Require(++nodes_ <= 2048, "Value slice node limit");
@@ -125,7 +138,7 @@ class Resolver {
     Require(ins.operation == Operation::Component || ins.operation == Operation::Dot, "Opaque value operation unsupported");
     ValueNode node;
     node.opcode = ins.opcode; node.controls = ins.controls;
-    node.instruction = instruction; node.destination = destination;
+    node.instruction = instruction; node.destination = destination; node.component = component;
     for (std::size_t s = ins.destinations; s < ins.operands.size(); ++s) {
       if (ins.operation == Operation::Dot)
         for (unsigned lane = 0; lane < ins.dot_components; ++lane) node.inputs.push_back(Read(instruction, ins.operands[s], lane, depth));
@@ -150,13 +163,20 @@ ValueSlice ResolveValue(const Program& program, const FlowGraph& graph,
   catch (const std::exception& error) { return {{}, error.what()}; }
 }
 
+DefinitionSlice ResolveDefinitions(const Program& program, const FlowGraph& graph,
+    std::size_t before, const Operand& source, unsigned lane) {
+  try { return {Resolver(program, graph).Reach(before, source, lane), {}}; }
+  catch (const std::exception& error) { return {{}, error.what()}; }
+}
+
 bool SameValue(const ValueNode& a, const ValueNode& b) {
   std::set<std::pair<const ValueNode*, const ValueNode*>> seen;
   auto compare = [&seen](auto&& self, const ValueNode& x, const ValueNode& y, unsigned depth) -> bool {
     if (&x == &y) return true;
     if (depth > 128 || seen.size() >= 4096) return false;
     if (x.kind != y.kind || x.identity != y.identity || x.opcode != y.opcode ||
-        x.controls != y.controls || x.destination != y.destination || x.inputs.size() != y.inputs.size()) return false;
+        x.controls != y.controls || x.destination != y.destination ||
+        x.component != y.component || x.inputs.size() != y.inputs.size()) return false;
     if (!seen.emplace(&x, &y).second) return true;
     for (std::size_t i = 0; i < x.inputs.size(); ++i)
       if (!self(self, *x.inputs[i], *y.inputs[i], depth + 1)) return false;

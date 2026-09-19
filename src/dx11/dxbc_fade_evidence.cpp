@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <bit>
+#include <map>
 #include <set>
 #include <stdexcept>
 
@@ -150,6 +151,124 @@ void CollectMins(const ValueNode& node, const std::set<std::size_t>& candidates,
   for (const auto& input : node.inputs) CollectMins(*input, candidates, visited, found, identities);
 }
 
+struct UseIdentity {
+  std::size_t instruction = 0;
+  std::size_t source = 0;
+  unsigned lane = 0;
+  bool operator<(const UseIdentity& other) const {
+    return std::tie(instruction, source, lane) <
+        std::tie(other.instruction, other.source, other.lane);
+  }
+};
+
+bool CollectAuthorizedDefinitions(const Program& program, const ValueNode& node,
+    const DefinitionIdentity& target, std::map<const ValueNode*, bool>& memo,
+    std::set<DefinitionIdentity>& authorized, std::set<UseIdentity>& uses) {
+  if (const auto it = memo.find(&node); it != memo.end()) return it->second;
+  bool depends = node.kind == ValueKind::Operation &&
+      DefinitionIdentity{node.instruction, node.destination, node.component} == target;
+  std::vector<bool> input_dependencies;
+  for (const auto& input : node.inputs) {
+    const bool input_depends = CollectAuthorizedDefinitions(
+        program, *input, target, memo, authorized, uses);
+    input_dependencies.push_back(input_depends);
+    depends |= input_depends;
+  }
+  if (depends && node.kind == ValueKind::Operation) {
+    authorized.insert({node.instruction, node.destination, node.component});
+    const auto& instruction = program.instructions.at(node.instruction);
+    std::size_t input = 0;
+    for (std::size_t source = instruction.destinations;
+         source < instruction.operands.size(); ++source) {
+      if (instruction.operation == Operation::Dot) {
+        for (unsigned lane = 0; lane < instruction.dot_components; ++lane)
+          if (input_dependencies.at(input++)) uses.insert({node.instruction, source, lane});
+      } else if (input_dependencies.at(input++))
+        uses.insert({node.instruction, source, node.component});
+    }
+  }
+  memo.emplace(&node, depends);
+  return depends;
+}
+
+std::set<unsigned> ReadLanes(const Instruction& instruction) {
+  std::set<unsigned> lanes;
+  if (instruction.operation == Operation::Component) {
+    for (unsigned d = 0; d < instruction.destinations; ++d) {
+      const auto& destination = instruction.operands.at(d);
+      if (destination.components != 4 || destination.selection != 0) continue;
+      for (unsigned lane = 0; lane < 4; ++lane)
+        if (destination.mask & (1u << lane)) lanes.insert(lane);
+    }
+  } else if (instruction.operation == Operation::Dot) {
+    for (unsigned lane = 0; lane < instruction.dot_components; ++lane) lanes.insert(lane);
+  } else if (instruction.operation == Operation::Control) lanes.insert(0);
+  else lanes = {0, 1, 2, 3};
+  if (lanes.empty()) lanes = {0, 1, 2, 3};
+  return lanes;
+}
+
+void VerifyAuthorizedUses(const Program& program, const FlowGraph& graph,
+    const ValueNode& fade, std::size_t min_instruction, std::size_t coverage_instruction,
+    std::size_t merge_instruction) {
+  const auto& min = program.instructions.at(min_instruction);
+  const DefinitionIdentity target{min_instruction, 0, Lane(min.operands.at(0))};
+  std::set<DefinitionIdentity> authorized;
+  std::set<UseIdentity> authorized_uses;
+  std::map<const ValueNode*, bool> memo;
+  Require(CollectAuthorizedDefinitions(
+      program, fade, target, memo, authorized, authorized_uses),
+      "MIN is absent from the authorized source slice");
+  std::set<std::uint64_t> registers;
+  for (const auto& definition : authorized) {
+    const auto& instruction = program.instructions.at(definition.instruction);
+    const auto& destination = instruction.operands.at(definition.destination);
+    Require(destination.type == D3D10_SB_OPERAND_TYPE_TEMP && destination.indices.size() == 1 &&
+        destination.indices[0].relative.empty(), "Unsupported authorized destination");
+    registers.insert(destination.indices[0].immediate);
+  }
+  std::set<std::size_t> reachable;
+  std::vector<std::size_t> pending = graph.successors.at(min_instruction);
+  while (!pending.empty()) {
+    const auto instruction = pending.back();
+    pending.pop_back();
+    Require(instruction < program.instructions.size(), "Invalid MIN use graph edge");
+    if (!reachable.insert(instruction).second) continue;
+    pending.insert(pending.end(), graph.successors[instruction].begin(),
+        graph.successors[instruction].end());
+    Require(reachable.size() <= program.instructions.size(), "MIN use reachability limit");
+  }
+  std::size_t definition_queries = 0;
+  auto inspect = [&](auto&& self, const Operand& operand, const std::set<unsigned>& lanes,
+                     std::size_t instruction, std::size_t source) -> void {
+    if (operand.type == D3D10_SB_OPERAND_TYPE_TEMP && operand.indices.size() == 1 &&
+        operand.indices[0].relative.empty() && registers.contains(operand.indices[0].immediate)) {
+      for (const auto lane : lanes) {
+        Require(++definition_queries <= 4096, "MIN use analysis limit");
+        const auto definitions = ResolveDefinitions(program, graph, instruction, operand, lane);
+        Require(definitions.error.empty(), "Incomplete MIN use analysis");
+        const bool reads_authorized = std::any_of(definitions.definitions.begin(),
+            definitions.definitions.end(), [&](const auto& definition) {
+              return authorized.contains(definition);
+            });
+        Require(!reads_authorized || instruction == coverage_instruction ||
+            instruction == merge_instruction ||
+            authorized_uses.contains({instruction, source, lane}),
+            "MIN source slice has an unauthorized consumer");
+      }
+    }
+    for (const auto& index : operand.indices)
+      for (const auto& relative : index.relative)
+        self(self, relative, std::set<unsigned>{0}, instruction, source);
+  };
+  for (const auto i : reachable) {
+    const auto& instruction = program.instructions[i];
+    const auto lanes = ReadLanes(instruction);
+    for (std::size_t s = instruction.destinations; s < instruction.operands.size(); ++s)
+      inspect(inspect, instruction.operands[s], lanes, i, s);
+  }
+}
+
 FadeEvidence Analyze(const Program& program, const FlowGraph& graph, std::size_t at) {
   FadeEvidence result;
   result.coverage_instruction = at;
@@ -201,6 +320,7 @@ FadeEvidence Analyze(const Program& program, const FlowGraph& graph, std::size_t
     CollectMins(*fade, candidates, visited, found, result.min_operand_identities);
     result.constant_min_instructions.assign(found.begin(), found.end());
     Require(found.size() == 1, "Pre-coverage constant MIN is absent or ambiguous");
+    VerifyAuthorizedUses(program, graph, *fade, *found.begin(), at, *result.merge_instruction);
     const auto consumers = AuditDependencies(program, graph, *result.merge_instruction);
     for (const auto& sink : consumers.possible_sinks)
       if (sink.kind == SinkKind::Discard || sink.kind == SinkKind::Output) result.visibility_sinks.push_back(sink);

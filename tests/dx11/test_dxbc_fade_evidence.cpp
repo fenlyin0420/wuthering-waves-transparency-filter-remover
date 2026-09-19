@@ -137,6 +137,21 @@ int wmain(int argc, wchar_t** argv) {
   auto unused = original;
   Find(unused, D3D10_SB_OPCODE_DISCARD).operands[0].indices[0].immediate = 99;
   CHECK(Inspect(unused).rejection == "No visibility or output dependency");
+  auto lane_shared = original;
+  auto coverage = std::find_if(lane_shared.instructions.begin(), lane_shared.instructions.end(),
+      [](const Instruction& instruction) { return instruction.opcode == D3D10_SB_OPCODE_MAD; });
+  CHECK(coverage != lane_shared.instructions.end());
+  Code shared_move;
+  shared_move.Add(D3D10_SB_OPCODE_MOV,
+      {Destination(7, 3), Vector(1, {0, 0, 0, 0})});
+  coverage = lane_shared.instructions.insert(coverage, shared_move.Parse().instructions.front());
+  (++coverage)->operands[1].indices[0].immediate = 7;
+  Code shared_output;
+  shared_output.Add(D3D10_SB_OPCODE_MOV,
+      {Destination(0, 1, D3D10_SB_OPERAND_TYPE_OUTPUT), Temp(7, 1)});
+  lane_shared.instructions.insert(lane_shared.instructions.end() - 1,
+      shared_output.Parse().instructions.front());
+  CHECK(Inspect(lane_shared).rejection == "MIN source slice has an unauthorized consumer");
   auto duplicate_position = original;
   duplicate_position.instructions.push_back(duplicate_position.instructions.front());
   CHECK(!Inspect(duplicate_position).coverage_shape_verified);

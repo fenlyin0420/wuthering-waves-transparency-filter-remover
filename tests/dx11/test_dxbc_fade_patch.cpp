@@ -110,6 +110,31 @@ int main(int argc, char** argv) {
   {
     CHECK(!PatchFadeEvidence(FixtureBytes(true)).has_value());
   }
+  {
+    auto shared = FixtureCode();
+    shared.words.pop_back();
+    shared.Add(D3D10_SB_OPCODE_MOV,
+        {Destination(0, 1, D3D10_SB_OPERAND_TYPE_OUTPUT), Temp(1)});
+    shared.Add(D3D10_SB_OPCODE_RET);
+    CHECK(!PatchFadeEvidence(Container(shared.words)).has_value());
+  }
+  {
+    auto shared = FixtureCode();
+    shared.words.pop_back();
+    shared.Add(D3D10_SB_OPCODE_ADD,
+        {Destination(0, 1, D3D10_SB_OPERAND_TYPE_OUTPUT), Temp(6), Temp(1)});
+    shared.Add(D3D10_SB_OPCODE_RET);
+    CHECK(!PatchFadeEvidence(Container(shared.words)).has_value());
+  }
+  {
+    auto overwritten = FixtureCode();
+    overwritten.words.pop_back();
+    overwritten.Add(D3D10_SB_OPCODE_MOV, {Destination(1), Literal()});
+    overwritten.Add(D3D10_SB_OPCODE_MOV,
+        {Destination(0, 1, D3D10_SB_OPERAND_TYPE_OUTPUT), Temp(1)});
+    overwritten.Add(D3D10_SB_OPCODE_RET);
+    CHECK(PatchFadeEvidence(Container(overwritten.words)).has_value());
+  }
   CHECK(!PatchFadeEvidence(Bytes{}).has_value());
   CHECK(!PatchFadeEvidence(Bytes(19, 0)).has_value());
 
