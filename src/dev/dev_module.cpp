@@ -15,6 +15,8 @@
 #include "dev/dev_inspection.hpp"
 #include "dev/dev_overlay.hpp"
 #include "dev/dev_runtime.hpp"
+#include "dev/dx11/dx11_capture_events.hpp"
+#include "dev/dx11/dx11_experimental_runtime.hpp"
 #include "dev/diagnostics/dev_diagnostics.hpp"
 
 extern "C" __declspec(dllexport) const char* NAME =
@@ -27,10 +29,14 @@ namespace wuwa_tfr::variant {
 
 void InitializeVariant() {
   dev::InitializeInspectionConfig();
+  dev::InitializeDx11Capture();
+  dev::InitializeDx11ExperimentalRuntime();
   dev::InitializeDevRuntime();
 }
 
 void RegisterVariantEvents() {
+  dev::RegisterDx11CaptureEvents();
+  dev::RegisterDx11ExperimentalRuntimeEvents();
   dev::RegisterDevEvents();
   dev::RegisterManualCaptureEvents();
   dev::RegisterFadeControlRuntimeEvents();
@@ -42,6 +48,10 @@ void DrawVariantOverlay() {
       "Dev runs its own instance of the same replacement runtime as Production, "
       "plus read-only diagnostics and trace/capture tools.");
 
+  ImGui::Separator();
+  dev::DrawDx11CaptureOverlay();
+  ImGui::Separator();
+  dev::DrawDx11ExperimentalRuntimeOverlay();
   ImGui::Separator();
   ImGui::Text("DXIL callbacks: %llu",
       static_cast<unsigned long long>(
@@ -71,7 +81,7 @@ void LogVariantStartup() {
       std::string("loaded Dev research build") +
       "; version=" WUWA_TFR_VERSION +
       "; build=" WUWA_TFR_BUILD_COMMIT +
-      (dev::g_dump ? "; dump=all-unique-dxil" : "; dump=off") +
+      (dev::g_dump ? "; dump=dx12-dxil-and-dx11-pixel-bytecode" : "; dump=off") +
       (dev::g_dump ? "; dump-path=" + dev::g_dump_path.string() : "") +
       "; devtools=compiled" +
       "; config=" + ConfigPath().string());

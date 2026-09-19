@@ -1,0 +1,663 @@
+sha256	coverage_offset	coverage_shape	complete_source_slice	constant_min_offsets	complete_consumer_slice	visibility_sink_count	rejection
+013f8005dd65e8a83861603f12f365e5275a81d445a52951de5e313ec6fdd38c	3608	1	1	2916,	1	1	
+013f8005dd65e8a83861603f12f365e5275a81d445a52951de5e313ec6fdd38c	6448	1	1	6044,	1	1	
+03d7b27c669a9581536d50ddb4fcda3d9ad266ee1637fa6ed7a7fe8ee7f605c0	5304	1	1	4916,	1	1	
+045521440659abcef182a7265cd4ba1f8d55d189bb7f1cc8c73d4225d1c1bd7e	8876	1	1	8184,	1	1	
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	22956	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	22980	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	23004	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	23508	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	23532	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	23556	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	24176	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	24200	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	24224	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	24728	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	24752	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	24776	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	25396	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	25420	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	25444	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	25948	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	25972	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	25996	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	26984	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	27008	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	27032	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	27536	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	27560	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	27584	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	28348	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	28372	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	28396	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	28900	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	28924	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	28948	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	29712	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	29736	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	29760	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	30264	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	30288	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	30312	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	35568	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	35592	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	35616	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	36120	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	36144	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	36168	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	36788	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	36812	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	36836	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	37340	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	37364	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	37388	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	38008	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	38032	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	38056	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	38560	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	38584	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	38608	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	39580	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	39608	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	39636	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	40144	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	40172	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	40200	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	40952	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	40980	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	41008	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	41516	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	41544	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	41572	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	42324	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	42352	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	42380	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	42888	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	42916	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0517e55cb93c4e24df0372789652602fa3f5e1615a3c17e280834776f77a4862	42944	0	0		0	0	Coverage is not saturated fade times two minus threshold
+0615e2199681b617c8d7c4a8f50cc3d90349679ad661311301a124a897c1274b	16012	1	1	15320,	1	1	
+06f4f072898217e7b4378eadb52ff623a14850980706d6e2346d04034a1a0775	28040	1	1	27348,	1	1	
+083bc76abff805adca3f2109cf34febfd798dbea55c07fead9d19f745fd3e5a8	2384	1	1	1996,	1	1	
+09a1f188ceaa206ffda1964a05d199845e42085e95303e0d179f9f98a4a70e76	24316	1	1	23624,	1	1	
+09a1f188ceaa206ffda1964a05d199845e42085e95303e0d179f9f98a4a70e76	28172	1	1	27768,	1	1	
+0b0911b32e30b5bd87d29a04a5b7119e03482e646d6c6b4835f004811d254175	14964	1	1	14272,	1	1	
+0b0911b32e30b5bd87d29a04a5b7119e03482e646d6c6b4835f004811d254175	18012	1	1	17608,	1	1	
+0e22d62fc3532dfb726b8c8e67b91f2e268a5506e0b8ec423f1b1a25e88916f6	6356	1	1	5664,	1	1	
+0ed2f1dd31f2a937fd274ed634c503569938391d5dbe8c71634d64fe86c3757c	14712	1	1	14020,	1	1	
+0f370df252fb866196b029aaba06f6d78fb97ffafb504be8fbf0a767f022a5b4	20088	1	1	19396,	1	1	
+0f370df252fb866196b029aaba06f6d78fb97ffafb504be8fbf0a767f022a5b4	23916	1	1	23512,	1	1	
+0f3d6bf4ff5d235715fa5914afe8a083b9d2a62bc981ae8c0f8974a10e0ea90a	2544	1	1	2156,	1	1	
+0f9aa19506f7f3955a0d0f6bc5ec8362002719573a2e6e9ee17bf1d1f0b3077b	16348	1	1	15656,	1	1	
+107cfba6b6ad63227d852782e3d7eb6303ccaa874d834e14b4bb0e1f7b7fd0d0	5704	0	0		0	0	Coverage is not saturated fade times two minus threshold
+107cfba6b6ad63227d852782e3d7eb6303ccaa874d834e14b4bb0e1f7b7fd0d0	5812	0	0		0	0	Coverage is not saturated fade times two minus threshold
+1281bc99cd673f58d5bb73ad3f22b959fe594ef7704b63132244b6425f6245f0	6692	0	0		0	0	Coverage is not saturated fade times two minus threshold
+157dac713f8f6b07adb247b1dc1ebd44620b3ecae1cd71f8392493a0179349bf	5992	1	1	5604,	1	1	
+16db5f003966125e87a8718c8311c5a98ebed3ab8b18b694597ffbcfd69b9e2a	13224	1	1	12532,	1	1	
+16db5f003966125e87a8718c8311c5a98ebed3ab8b18b694597ffbcfd69b9e2a	16332	1	1	15928,	1	1	
+186e7cc907fce01da0bd47bc6177f4a875b6c048d2102718b83701f883172c57	32596	1	1	31904,	1	1	
+186e7cc907fce01da0bd47bc6177f4a875b6c048d2102718b83701f883172c57	37544	1	1	37140,	1	1	
+1ca9f72a2f8fc532f6adcdd7d7ec26d8f5be8ab6e47ca0658e2aa0fe6bd8b49c	14904	1	1	14212,	1	1	
+1ff967c20a5e0469627824aaeb53ccc50be7103915e53d1267183a3b701ae670	22080	1	1	21388,	1	1	
+221989fa579857eba158b5af5746cf794c0ddb41a7310604ff31e83bd9505bc8	7744	1	1	7356,	1	1	
+2307f4a2d9c19c646ba9d8bb0fb1b156437784792e8bd8af21da017245ae60ac	14152	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2307f4a2d9c19c646ba9d8bb0fb1b156437784792e8bd8af21da017245ae60ac	14832	0	0		0	0	Coverage is not saturated fade times two minus threshold
+23dacae636c339b06a56a51e6c23586e5ceca5ce32c2fed59a2377e76573e753	23976	1	1	23284,	1	1	
+23e8505c90604cc0644c51ffc9bb5ad266c24d41a4cc296b66887b138a3ffa6b	27108	1	1	26416,	1	2	
+23e8505c90604cc0644c51ffc9bb5ad266c24d41a4cc296b66887b138a3ffa6b	29844	1	1	29440,	1	1	
+23e8505c90604cc0644c51ffc9bb5ad266c24d41a4cc296b66887b138a3ffa6b	33872	0	0		0	0	Coverage is not saturated fade times two minus threshold
+23e8505c90604cc0644c51ffc9bb5ad266c24d41a4cc296b66887b138a3ffa6b	33980	0	0		0	0	Coverage is not saturated fade times two minus threshold
+241c0ec8e5b167b1d76aabbf4304dccbf31fb2e6db93f7ade8733dda365c558c	5280	1	1	4588,	1	1	
+27738c1124f6d7868e3965ddea26b14c568e1cd7da786e3225bc03435a843b36	5864	1	1	5172,	1	1	
+278d68bd8b873702be5d536641d4daa266a18aa967f8efae981530f05de31d92	1872	1	1	1484,	1	1	
+28a1979f21d56184c21dd5e752dc7aaa8952bb66221dea1b6638fd6718787bc9	1016	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2aa63979dcdca4d7130981dc49bcb8cc355692e55660f3b9d38f50ffa1c0d53c	21336	1	1	20644,	1	1	
+2bf4ee70581e3c48bc79e146c256f1935f5a0d5614215969a1266b16d5c5e3f7	14504	1	1	13812,	1	1	
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	27332	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	27356	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	27380	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	27884	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	27908	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	27932	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	28552	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	28576	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	28600	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	29104	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	29128	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	29152	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	29772	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	29796	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	29820	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	30324	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	30348	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	30372	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	31360	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	31384	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	31408	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	31912	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	31936	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	31960	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	32724	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	32748	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	32772	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	33276	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	33300	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	33324	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	34088	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	34112	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	34136	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	34640	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	34664	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	34688	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	39944	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	39968	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	39992	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	40496	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	40520	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	40544	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	41164	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	41188	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	41212	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	41716	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	41740	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	41764	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	42384	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	42408	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	42432	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	42936	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	42960	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	42984	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	43956	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	43984	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	44012	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	44520	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	44548	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	44576	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	45328	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	45356	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	45384	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	45892	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	45920	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	45948	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	46700	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	46728	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	46756	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	47264	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	47292	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2d5894852dfc55fbacd4085d7da7225531ffb305a509d1e97b1b9989f8449804	47320	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2e4c4ae49a7e2a1e1e960a0af0f355da4916d7544aea7a08e5c19c0809f2d3fa	26464	1	1	25772,	1	1	
+2e54db42645d8a989aa17e96078699f3eb73b71c823b087da0764acf0c7ead2a	22488	1	1	21796,	1	2	
+2e54db42645d8a989aa17e96078699f3eb73b71c823b087da0764acf0c7ead2a	25112	1	1	24708,	1	1	
+2e54db42645d8a989aa17e96078699f3eb73b71c823b087da0764acf0c7ead2a	28396	0	0		0	0	Coverage is not saturated fade times two minus threshold
+2e54db42645d8a989aa17e96078699f3eb73b71c823b087da0764acf0c7ead2a	28504	0	0		0	0	Coverage is not saturated fade times two minus threshold
+318823d0875ad675de87721aade31e38f921ca75da9f82bf378272c2265e11a5	5804	1	1	5112,	1	1	
+35e1aede68e94391486a6232c9b2fc985ff1b693d033fc21b7767c38b6ffccee	5184	1	1	4492,	1	1	
+36125d4768291281df41e306cf296032262950268fa7db773676c678e2978f4d	22124	1	1	21432,	1	1	
+36125d4768291281df41e306cf296032262950268fa7db773676c678e2978f4d	27912	1	1	27508,	1	1	
+37e29237f7ff696b3befa4222cf90907890a72b4581ed703444f6c257699fcaf	18032	1	1	17340,	1	1	
+391e21f03c48d333f35d1e6659959ad41fead04fe83025ffa8e97488d85a6db6	17256	1	1	16564,	1	1	
+3a6b0b95bd2bb0a00b99db0bf0d751be9c6483743e19428975608cadb896eaf8	2544	1	1	2156,	1	1	
+3b79154abb7ef1cd0f2fb404afa125b66dcb47343b78002e664cf03cdf1ccc50	1836	1	1	1448,	1	1	
+3ff4519b5cbdb51407b6fb6ae23c644183c65e7e6033f680b3b60c6c43c02e71	3484	0	0		0	0	Coverage is not saturated fade times two minus threshold
+3ff4519b5cbdb51407b6fb6ae23c644183c65e7e6033f680b3b60c6c43c02e71	7996	0	0		0	0	Coverage is not saturated fade times two minus threshold
+42844b49b65b428cad074aaf3fc6152961dbb653b93996e150cc399e2f1bdc6b	4888	1	1	4196,	1	1	
+43efd5e15985caa8abd4c5c3bee76e8138df57aabe3eac810dca1b5cdd9edb3a	7316	1	1	6624,	1	1	
+44fdb0a20297816993c6f0dbbb475c88eebd6b12ddb0993209da9a8cd4d99266	6004	1	1	5616,	1	1	
+45f8660f2e5aaf1186f1de1a3a79e40990307c13fee744ed61c4678db07def87	18436	1	1	17744,	1	1	
+463a034785f50e1b02c5648112f799c3b3c7dcd5283b63f1ea0d641456d45c4a	21788	1	1	21096,	1	1	
+47d09407b43670e0e27a0299539b15531bba911f09d4021511627ffc7421979b	29540	0	0		0	0	Coverage is not saturated fade times two minus threshold
+47d09407b43670e0e27a0299539b15531bba911f09d4021511627ffc7421979b	29648	0	0		0	0	Coverage is not saturated fade times two minus threshold
+486c396fba102e04539a236d38c216cc5a8f8c236a637e7456a2af8ee5ebccb6	14136	1	1	13444,	1	1	
+49bb0985cf8154652bc746312a9c1ca22794495da8ca06cdb2c6a4147fe2be9a	28164	1	1	27472,	1	1	
+49bb0985cf8154652bc746312a9c1ca22794495da8ca06cdb2c6a4147fe2be9a	33112	1	1	32708,	1	1	
+49d2f7cbee990787cbe98050b517791d54001a3d957e47906910a769b7274896	13508	1	1	12816,	1	1	
+4aa8e1e6f78d2a416bd6ab406ec1bc5f7bae92333146917227cc6aa50a8b58da	5436	1	1	5048,	1	1	
+4dee7cddad4c1d8e0241c9ad68f785336e55beb27794d736b37b96fff8b50a2a	5168	1	1	4440,	1	1	
+4e7cf6fda435a834714deff75db9552d48d9fa0d1294ded6a8c15fdb14130034	19132	1	1	18440,	1	1	
+4eecbe660dd8227633ee85ebc579d798e3b749f7935c8c117f8cac694f0bc857	10536	1	1	9844,	1	1	
+4eecbe660dd8227633ee85ebc579d798e3b749f7935c8c117f8cac694f0bc857	13584	1	1	13180,	1	1	
+4f10b34227fae95db6481fec3abc8bbf5c48b5da0fd04deb1b0dcfb05966f854	7712	1	1	7324,	1	1	
+5478922d4ad42df87d230810e14afaba97b70d62a5df39342eae2928de9c5022	15736	1	1	15044,	1	1	
+54943a4b3cd71f50ee88fae97d176365db6f06565f4d714f02298ed16d85a3f6	16564	1	1	15872,	1	1	
+55b092f06a47175f07e4f95d6970ffbe6e24c8fbd3ec6310c213bf33b2bb38ea	18692	1	1	18000,	1	1	
+56040e237617bb7a129e5ec82411b4a1677e3e3c5fad67932f449f6351742c70	16264	0	0		0	0	Coverage is not saturated fade times two minus threshold
+56040e237617bb7a129e5ec82411b4a1677e3e3c5fad67932f449f6351742c70	16372	0	0		0	0	Coverage is not saturated fade times two minus threshold
+569a6688efcf89cf33acb8f94328fbe1b8d51f027fcb9667301b93030c495ce7	5804	1	1	5112,	1	1	
+56cd4f4f79a0859f1bb82d081aa49bdeb6a815f52171cbbe24fbab97bf28a804	6516	0	0		0	0	Coverage is not saturated fade times two minus threshold
+56cd4f4f79a0859f1bb82d081aa49bdeb6a815f52171cbbe24fbab97bf28a804	6624	0	0		0	0	Coverage is not saturated fade times two minus threshold
+584dc5189ab13350a6a5621eaac69774ba647c00a5f2e8c448e976a9586d7515	1388	0	0		0	0	Coverage is not saturated fade times two minus threshold
+584dc5189ab13350a6a5621eaac69774ba647c00a5f2e8c448e976a9586d7515	17420	0	0		0	0	Coverage is not saturated fade times two minus threshold
+584dc5189ab13350a6a5621eaac69774ba647c00a5f2e8c448e976a9586d7515	17528	0	0		0	0	Coverage is not saturated fade times two minus threshold
+5a35d581080ae8d33da912c22960707d0e8b2b9895203af5deccf4fe81500a29	28668	1	1	27976,	1	1	
+5bcdd52a327739c1a5cb0f7b71ef1fef3914a1ecff482eae3cfbf09226cc085f	1004	0	0		0	0	Coverage is not saturated fade times two minus threshold
+5ebc61371749776716a9b8725d4fe5781e7bab23ab8087d235700a090607a426	6296	1	1	5604,	1	1	
+6453adc85da686057ffffeadb79677f1f3fb7c3e3102cbcb6ebd3d08750f93cb	28164	1	1	27472,	1	1	
+6453adc85da686057ffffeadb79677f1f3fb7c3e3102cbcb6ebd3d08750f93cb	33112	1	1	32708,	1	1	
+67f73f237e283b5b1baa3c93b9717643e236350273af00ed0dc37a4b37cb3f3a	2556	1	1	2168,	1	1	
+6872961018efaf856c1783f3ade1852c4a50552ff1b29f71dc4795b3daca4c67	1300	0	0		0	0	Coverage is not saturated fade times two minus threshold
+6bc7ef917b8384b9446b6319540e5b2fdffe869b94518156dc311ba06d0eb755	5804	1	1	5112,	1	1	
+6daa10c7859a39702e8cee5064d10789c4730f27a09e2d597c60972032ab0d9a	11804	1	1	11112,	1	1	
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	21660	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	21684	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	21708	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	22212	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	22236	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	22260	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	22880	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	22904	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	22928	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	23432	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	23456	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	23480	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	24100	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	24124	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	24148	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	24652	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	24676	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	24700	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	25688	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	25712	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	25736	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	26240	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	26264	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	26288	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	27052	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	27076	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	27100	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	27604	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	27628	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	27652	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	28416	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	28440	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	28464	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	28968	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	28992	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	29016	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	34272	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	34296	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	34320	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	34824	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	34848	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	34872	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	35492	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	35516	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	35540	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	36044	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	36068	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	36092	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	36712	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	36736	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	36760	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	37264	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	37288	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	37312	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	38284	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	38312	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	38340	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	38848	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	38876	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	38904	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	39656	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	39684	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	39712	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	40220	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	40248	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	40276	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	41028	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	41056	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	41084	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	41592	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	41620	0	0		0	0	Coverage is not saturated fade times two minus threshold
+7004f456ecdc90680d3cf9e93d639c1ba4bc0eb1a5b61f42e329bfc07a6f6c66	41648	0	0		0	0	Coverage is not saturated fade times two minus threshold
+74a6afab490d031e84fb0eaedaecbe6f9b8d96e6778cb2315672af0c875e7ecc	5456	1	1	5068,	1	2	
+74a6afab490d031e84fb0eaedaecbe6f9b8d96e6778cb2315672af0c875e7ecc	7760	1	1	7660,	1	1	
+74c9c86881ec2e82595509ad20b833431e7a8446030ad70ce26dea7f31e41a6a	25556	1	1	24864,	1	1	
+78211df0b0a68c57159018fb5bc0e58d50917445fd6f89c73e3f3cfa5fe9a0a2	26408	1	0		0	0	Opaque value operation unsupported
+78bcda49c03d2b8e514fd50455fd3ed87ea178f099aa7319f89fc36c95098b1b	3184	1	1	2796,	1	1	
+7cbf6b14bf4e9aa3b6294d2cfc3c47066426b6ff2a0cdeef6e760a5121980c5f	14624	1	1	13932,	1	1	
+7dac5e30ddbff12cf61cc1333b69665500dd4b1ee3f2e5dc2f9887ff97f6a6d0	20560	1	1	19868,	1	1	
+822b539ef374ab97a8aa2e713c5320b0aa58d0b565aa2dd1141de5fff1f05188	5820	1	1	5128,	1	1	
+82bde1efa026c8af602ae4b0de41ffd0202c139f884b52330cc78b92d12d4cd8	17712	1	1	17020,	1	1	
+82bde1efa026c8af602ae4b0de41ffd0202c139f884b52330cc78b92d12d4cd8	20820	1	1	20416,	1	1	
+841e7dfe93395d17d36592547aece174a0ac13492898c5c9f0a0927f48cfc05a	1200	0	0		0	0	Coverage is not saturated fade times two minus threshold
+873a7ad8c695ac7184d3c134fc1f41a6d23b2cb10db6e27132efacf46109eacd	8768	0	0		0	0	Coverage is not saturated fade times two minus threshold
+873a7ad8c695ac7184d3c134fc1f41a6d23b2cb10db6e27132efacf46109eacd	8876	0	0		0	0	Coverage is not saturated fade times two minus threshold
+89cc5dff12a727e1a4d8461ea3a9909bc6427fa1af589fde74f097417f874e30	23448	1	1	22756,	1	1	
+8ab773b569ded2f66d596af0bea0aca4abfe433b2c62fc029a01737fb84555e2	5804	1	1	5112,	1	1	
+8c7e8291e354d2f8e6a97ac8ad91b04dcf015b36ce23e37420442bef84f6529c	5452	1	1	5064,	1	1	
+8d64efbff5b437f3d97bc673df2373645840f65e2c8917d4800b6399b2bcb926	19664	1	1	18972,	1	1	
+8e030e8c3da33618aced9152c3b8787461abd7841fd47a5e46e6b6797a184dea	1376	0	0		0	0	Coverage is not saturated fade times two minus threshold
+8e030e8c3da33618aced9152c3b8787461abd7841fd47a5e46e6b6797a184dea	13272	0	0		0	0	Coverage is not saturated fade times two minus threshold
+8e030e8c3da33618aced9152c3b8787461abd7841fd47a5e46e6b6797a184dea	13380	0	0		0	0	Coverage is not saturated fade times two minus threshold
+8ee778541f36d0cecd814e4552c55889d662ef45e451462f82379e07a734e1aa	6536	0	0		0	0	Coverage is not saturated fade times two minus threshold
+8ee778541f36d0cecd814e4552c55889d662ef45e451462f82379e07a734e1aa	6644	0	0		0	0	Coverage is not saturated fade times two minus threshold
+8ef09007a925cedc80bccdc04435721000fe88f0484cddac1112b77471ad02bb	20672	1	1	19980,	1	1	
+8f0ff974844e38e4fe01b63ad3f6534d38d1f4510f9f506ce999393dd48c0c87	29152	1	0		0	0	Opaque value operation unsupported
+8f6f34752fdb1c688486a8dadc1b256883bc4bcc4d9cd5ebe985a55b677133ae	16348	0	0		0	0	Coverage branch tail differs
+908679f05f158907964122e5d266b6e709730055e3709afc4ac509e9400adb59	1372	0	0		0	0	Coverage is not saturated fade times two minus threshold
+925aaf5a19754505921dff36e7c3454e578492c686168e71887cfacf57a81a9e	16564	1	1	15872,	1	1	
+92a8ddfb8ad6b88a3f03acc4b971866f4c162c42715f2db8632df3278bb55164	26496	0	0		0	0	Coverage is not saturated fade times two minus threshold
+92a8ddfb8ad6b88a3f03acc4b971866f4c162c42715f2db8632df3278bb55164	26604	0	0		0	0	Coverage is not saturated fade times two minus threshold
+92f63d447a575a953791b70a0a3410cbc740dd9a19864bbb4fe86b1e07605017	10380	1	1	9688,	1	1	
+9340063f2e52b4eff011a9122401dfa2ee8c2c54d18269429b016ae75bfd70a7	4056	1	1	3364,	1	1	
+9340063f2e52b4eff011a9122401dfa2ee8c2c54d18269429b016ae75bfd70a7	6896	1	1	6492,	1	1	
+948f6d2c844ed426872bbc429ef011c1aaa6a6fce641802de75ef5a051d3f204	5680	1	1	4988,	1	1	
+960cc2579ecd00c793463781b58761865842ee2f8ad3cdc987eabcaabff6b7be	5452	1	1	5064,	1	1	
+9684f2d4edf830db3ab1a9d87253d2c3083b706055b93a35d9f25b65df0ed8c9	19168	1	1	18476,	1	1	
+96eee00eeada7c08cd9884d893d0fef6be90515fd30e25eb0fd180ce81900110	19212	1	1	18520,	1	1	
+97efb1f7d346dca82869e5f2f282db2e2516ade3533befc6e91ff149b88ce535	6356	1	1	5664,	1	1	
+996576c0dbee4069ea4508c46b47c87527ec30d52b119ba7c8ca7e269e34c110	15240	1	1	14548,	1	1	
+99e71a39013c1a07a5a8a8fa249fc6986df39b23cc77d4e378789250c61bb519	3060	1	1	2672,	1	1	
+99f56939c3e3c0ddfa777eded3bfae4cf9ddc3f9fdca04af6fbe3657e0ab90d6	1300	0	0		0	0	Coverage is not saturated fade times two minus threshold
+9df1fb922efb456ccf94e9c7070e174ec564fd103ad31f9db9c0951df5137dbf	14624	1	1	13932,	1	1	
+9f1dfaf7c6d193d96221a2e91d1aa57ce11c2cbc3025a29ed019b7ed787a93f3	10136	1	1	9444,	1	1	
+9fceb7141c36d488ceb2b8de08c45b253c85aec571cd9236fc7eedc2433d97e2	13948	1	1	13256,	1	1	
+a6b24e18f167d0f43cab0a5205a40af922ccb0672588202b27eee9a7605e7a4a	17740	1	1	17048,	1	1	
+a6b24e18f167d0f43cab0a5205a40af922ccb0672588202b27eee9a7605e7a4a	20876	1	1	20472,	1	1	
+a8dbc17c8aeb8f4cacc970efa34f2809a4894dae487e211c73d6c66b67c5ded8	7168	0	0		0	0	Coverage is not saturated fade times two minus threshold
+a8dbc17c8aeb8f4cacc970efa34f2809a4894dae487e211c73d6c66b67c5ded8	7276	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	27556	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	27580	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	27604	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	28108	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	28132	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	28156	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	28776	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	28800	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	28824	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	29328	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	29352	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	29376	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	29996	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	30020	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	30044	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	30548	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	30572	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	30596	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	31584	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	31608	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	31632	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	32136	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	32160	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	32184	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	32948	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	32972	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	32996	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	33500	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	33524	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	33548	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	34312	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	34336	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	34360	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	34864	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	34888	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	34912	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	40168	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	40192	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	40216	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	40720	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	40744	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	40768	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	41388	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	41412	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	41436	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	41940	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	41964	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	41988	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	42608	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	42632	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	42656	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	43160	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	43184	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	43208	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	44180	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	44208	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	44236	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	44744	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	44772	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	44800	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	45552	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	45580	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	45608	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	46116	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	46144	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	46172	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	46924	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	46952	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	46980	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	47488	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	47516	0	0		0	0	Coverage is not saturated fade times two minus threshold
+aaf0c144e4d5ef07d6d2c3df43dd615c76f706f838ba5a78c969917f61683127	47544	0	0		0	0	Coverage is not saturated fade times two minus threshold
+ab0a4a5e07a0f7827685eea348424035953ba46df4d8785a5d1ade28531b60ed	5484	1	1	5096,	1	1	
+ad476f22460357b59155820f4eb5bc53e0e673063f6779db99f53cdd3dc6966b	3484	0	0		0	0	Coverage is not saturated fade times two minus threshold
+ad476f22460357b59155820f4eb5bc53e0e673063f6779db99f53cdd3dc6966b	7996	0	0		0	0	Coverage is not saturated fade times two minus threshold
+b227c3b2ceff6c5f01e62ddbda9cf877663ebb886d8a8214a6d6d223c6454c63	8728	0	0		0	0	Coverage is not saturated fade times two minus threshold
+b227c3b2ceff6c5f01e62ddbda9cf877663ebb886d8a8214a6d6d223c6454c63	10732	0	0		0	0	Coverage is not saturated fade times two minus threshold
+b2c1fc177877e3b197940e85053b254c3bbcd0b9083cd71c22e55f3d9de98116	32596	1	1	31904,	1	1	
+b2c1fc177877e3b197940e85053b254c3bbcd0b9083cd71c22e55f3d9de98116	37544	1	1	37140,	1	1	
+b70a1bdeeebbfdd78ecf8f791b0064cecec6630b4e5c34223c8919eeec42ef55	25040	1	1	24652,	1	1	
+b7af9a60ad0ac8da783a6c3071344b7f2eed1176699d2ee1137191a3f6c3de01	6476	0	0		0	0	Coverage is not saturated fade times two minus threshold
+b7af9a60ad0ac8da783a6c3071344b7f2eed1176699d2ee1137191a3f6c3de01	6584	0	0		0	0	Coverage is not saturated fade times two minus threshold
+b8a407fcc5279c99bfa17b6a65e4d4df82552d1f15f07c2b789271249f921e30	6356	1	1	5664,	1	1	
+b8c7a18ed0ffbf3eac7a2b60c15bf54383999beebba9853995c6646d92e47af8	19852	1	1	19160,	1	1	
+b8c7a18ed0ffbf3eac7a2b60c15bf54383999beebba9853995c6646d92e47af8	23680	1	1	23276,	1	1	
+ba109d837c4cbf72b93f5602317081c882c2a62b5ea3d064f32e9a817f76c276	29356	1	1	28664,	1	2	
+ba109d837c4cbf72b93f5602317081c882c2a62b5ea3d064f32e9a817f76c276	31880	1	1	31476,	1	1	
+ba109d837c4cbf72b93f5602317081c882c2a62b5ea3d064f32e9a817f76c276	35212	0	0		0	0	Coverage is not saturated fade times two minus threshold
+ba109d837c4cbf72b93f5602317081c882c2a62b5ea3d064f32e9a817f76c276	35320	0	0		0	0	Coverage is not saturated fade times two minus threshold
+ba290920306d06f413d1414fbdc66fd96a798b52c50062dfb8a7a1dd7d8957af	2544	1	1	2156,	1	1	
+bb1bdffc53341666f46f8cbc98fad4a158ea3aac5293bc4ccd25eea755ec7db8	5132	1	1	4404,	1	1	
+bd87943fa91ee9ed71ff579459bb1a824974b1ef128dc894f01b7f0e1d7e99b0	21620	1	1	20928,	1	1	
+be79b1e250f3e22a9b7de3b0e6897324d055bd1e5a9f3374a699af40adfc3450	3060	1	1	2672,	1	1	
+bed846e295d0841a94fd7fc98f54551f53dcacff5ad2bb3499668bd8bbebc24d	19940	1	1	19248,	1	1	
+bfcf114c770bceed6d75695f9f80fd9246c8521b8b01796c628c50b2c60c3f79	18996	1	1	18304,	1	1	
+c145e2b2877da979f3f80258ba0aeaad0de426cb592591747f0b0adc738234dc	8144	1	1	7452,	1	1	
+c145e2b2877da979f3f80258ba0aeaad0de426cb592591747f0b0adc738234dc	19708	0	0		0	0	Coverage is not saturated fade times two minus threshold
+c145e2b2877da979f3f80258ba0aeaad0de426cb592591747f0b0adc738234dc	23128	1	1	22724,	1	1	
+c1a11f775fd96b31d43eac87c032defd596c39dbaacac4e7be49c54efe7ba2f3	23516	1	1	22824,	1	1	
+c2db217e0db125ced44ac936d30afd7f0ef58e93c70cfbe03b6a41b99a5f7af3	14168	1	1	13476,	1	1	
+c352d086f95faf0778f4f8ba2f49599952ed9ad8fd2880e821c70d77d05cca0f	19212	1	1	18520,	1	1	
+c4057e2229d39058bf5c19831ab7063518d1e21d355b46b6495e3bfdbbf0c578	14348	0	0		0	0	Coverage is not saturated fade times two minus threshold
+c4057e2229d39058bf5c19831ab7063518d1e21d355b46b6495e3bfdbbf0c578	15028	0	0		0	0	Coverage is not saturated fade times two minus threshold
+c654c5a7284b7984d7aef66f7b90455d576d9f12d30e443a394b067ce8c4c094	8492	0	0		0	0	Coverage is not saturated fade times two minus threshold
+c654c5a7284b7984d7aef66f7b90455d576d9f12d30e443a394b067ce8c4c094	8600	0	0		0	0	Coverage is not saturated fade times two minus threshold
+c7a128de50d7ba10aafd5135261f4b8800ca8bf11178faf53242e120a69e0559	5804	1	1	5112,	1	1	
+cc710332d775e4b1d54e7cc5c61390ab38ccd381e6094b3f3acaf8b1fbfa82ee	5804	1	1	5112,	1	1	
+cd1bb7421c732a88248021f516a4e5b3b0a93d1156d3556e31e679a62db2587d	24284	1	0		0	0	Opaque value operation unsupported
+cd40f4df654dbb86275f0ab35ea31c2b16b7c9998ff9c7c21cab8f73f38d417e	5148	1	1	4456,	1	1	
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	22732	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	22756	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	22780	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	23284	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	23308	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	23332	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	23952	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	23976	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	24000	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	24504	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	24528	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	24552	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	25172	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	25196	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	25220	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	25724	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	25748	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	25772	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	26760	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	26784	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	26808	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	27312	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	27336	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	27360	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	28124	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	28148	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	28172	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	28676	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	28700	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	28724	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	29488	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	29512	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	29536	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	30040	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	30064	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	30088	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	35344	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	35368	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	35392	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	35896	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	35920	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	35944	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	36564	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	36588	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	36612	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	37116	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	37140	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	37164	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	37784	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	37808	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	37832	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	38336	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	38360	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	38384	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	39356	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	39384	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	39412	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	39920	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	39948	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	39976	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	40728	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	40756	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	40784	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	41292	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	41320	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	41348	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	42100	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	42128	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	42156	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	42664	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	42692	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cf35cc0aae01c3852bd858b94b02d81c5edd5ba4868f13af8a63b7cc2a5cdda8	42720	0	0		0	0	Coverage is not saturated fade times two minus threshold
+cfb889ddfdd948620ca712f1412ec9bd89240309d88bf834e238bdf084534d89	5980	1	1	5592,	1	1	
+cfd7c2e24b79f3412c28ea5e071bece1904a075f4c1e174c3ee84c3697d0c62b	13224	1	1	12532,	1	1	
+cfd7c2e24b79f3412c28ea5e071bece1904a075f4c1e174c3ee84c3697d0c62b	16332	1	1	15928,	1	1	
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	27120	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	27144	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	27168	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	27672	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	27696	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	27720	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	28340	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	28364	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	28388	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	28892	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	28916	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	28940	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	29560	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	29584	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	29608	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	30112	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	30136	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	30160	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	31148	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	31172	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	31196	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	31700	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	31724	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	31748	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	32512	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	32536	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	32560	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	33064	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	33088	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	33112	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	33876	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	33900	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	33924	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	34428	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	34452	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	34476	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	39732	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	39756	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	39780	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	40284	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	40308	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	40332	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	40952	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	40976	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	41000	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	41504	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	41528	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	41552	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	42172	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	42196	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	42220	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	42724	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	42748	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	42772	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	43744	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	43772	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	43800	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	44308	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	44336	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	44364	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	45116	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	45144	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	45172	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	45680	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	45708	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	45736	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	46488	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	46516	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	46544	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	47052	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	47080	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d12e1017340b6eba251fd28cdf58dea3d855bec94c029e6b256d760ad9775e4c	47108	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d153a54eae4d2969e4a3115f7ee93ccfd4fa832a6890ed674decc37e8c1ebb41	6356	1	1	5664,	1	1	
+d2edb9b1ed2c106bdb77ccce0791b549356f809b88d227b99cb8d1f08b455d22	6616	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d2edb9b1ed2c106bdb77ccce0791b549356f809b88d227b99cb8d1f08b455d22	7296	0	0		0	0	Coverage is not saturated fade times two minus threshold
+d3374cc2494ac02773ef4cc23baaf02d66b66b0e01bb328f083f762ec390e0f4	20456	1	1	19764,	1	1	
+d3af9bcf08c04e6753339a8e6344b237146860854f6a06c71e77ada32f6c80f3	9364	1	1	8672,	1	1	
+d5a7da15e2a908775d3cbc8d28b3f8b390f4c67892fd23481921296a356ce7c4	19356	1	1	18664,	1	1	
+d81c30703f585219f14c8d1ff053f94560dabaa9ad8b0033d10dfcce66174ff5	6356	1	1	5664,	1	1	
+d88e5c4a9a6380b58cdab6c247e35ba04162f516379db49193ae033ed6c6baf4	26688	1	1	25996,	1	1	
+d88e5c4a9a6380b58cdab6c247e35ba04162f516379db49193ae033ed6c6baf4	32476	1	1	32072,	1	1	
+da4ae8f58af89e1dddaf89a6aa277c6027bff33251e2005c7d01fc151dcfe77e	31628	1	1	30936,	1	2	
+da4ae8f58af89e1dddaf89a6aa277c6027bff33251e2005c7d01fc151dcfe77e	34364	1	1	33960,	1	1	
+da4ae8f58af89e1dddaf89a6aa277c6027bff33251e2005c7d01fc151dcfe77e	38392	0	0		0	0	Coverage is not saturated fade times two minus threshold
+da4ae8f58af89e1dddaf89a6aa277c6027bff33251e2005c7d01fc151dcfe77e	38500	0	0		0	0	Coverage is not saturated fade times two minus threshold
+da6d3215530b7058128354359e141cc316d022aea838ac7514eb7c1c2997ee9b	560	0	0		0	0	Coverage is not saturated fade times two minus threshold
+db7605e93d763fc45bcd72ee3a4275167dc7f6f2d0c57900d9d10a139044659a	10872	1	1	10180,	1	1	
+dc011637e9fd3b04084e54696b157d870ba5c552246e2a3dfc3bb8959a587dea	16036	0	0		0	0	Coverage is not saturated fade times two minus threshold
+dc011637e9fd3b04084e54696b157d870ba5c552246e2a3dfc3bb8959a587dea	16144	0	0		0	0	Coverage is not saturated fade times two minus threshold
+ddb20c1513431fc21310d7e30f74cfde85a7ae22fc80fbd68d7ee749413f8440	4816	1	1	4124,	1	1	
+de87167670611168f8b4e5735f4d11a6ce0cfda9249846091eeb4b59ce45769a	2384	1	1	1996,	1	1	
+df7328e24f3ba7107b36dfe78e25e274f5e4b22ad5152b282c5747437104f345	24668	1	1	23976,	1	1	
+df7328e24f3ba7107b36dfe78e25e274f5e4b22ad5152b282c5747437104f345	28496	1	1	28092,	1	1	
+e0e1df17c04026045c4937759d3fda503e3cee93dbc34377f52cb8fa8ac72527	3708	1	1	3016,	1	1	
+e0e1df17c04026045c4937759d3fda503e3cee93dbc34377f52cb8fa8ac72527	7744	1	1	7340,	1	1	
+eaaf8d42377e57de31f40d8dc6aa9fe766322732bb45cb20a33b6280d005b38b	6356	1	1	5664,	1	1	
+eab5f294d3c947a1474806c680b67ccb31c0d68fabc8aba99f1a39780318bd3c	26428	1	0		0	0	Opaque value operation unsupported
+ebc5dce18a527fbee5f80895293147e50cce70fae7189a94500082b3a8e7f0dc	8520	0	0		0	0	Coverage is not saturated fade times two minus threshold
+ebc5dce18a527fbee5f80895293147e50cce70fae7189a94500082b3a8e7f0dc	8628	0	0		0	0	Coverage is not saturated fade times two minus threshold
+ec79149d590e2e231b0387feb9c53f46102c6cf554a60d1d71b0ac849ca30cff	18476	1	1	17784,	1	1	
+ee0b335888dd8a46dab2e83b60633a2e4be51ce1abacfb9206b8a3afc6fc5a54	15260	0	0		0	0	Coverage is not saturated fade times two minus threshold
+ee84f179fa1f9ba96a2ea4ae52a0a4a24e1f9cd26c8698243f99d45302401731	2612	1	1	2224,	1	2	
+ee84f179fa1f9ba96a2ea4ae52a0a4a24e1f9cd26c8698243f99d45302401731	4916	1	1	4816,	1	1	
+f36dbdd62bc7d31bf7fbf1c34067ee90dcdc7bc58113438fed814b2d8cdacb93	23056	1	1	22364,	1	1	
+f61b88a8f254a15905e9e2b5bdd84d88cc92e3ef0be474f405272ba57cc4c0ba	5244	1	1	4552,	1	1	
+f61bab5692dc6990b9108a149ae6ca9ffa49f4fa643f808d29d97d51e3d2adc1	20672	1	1	19980,	1	1	
+f65427e73e2e9420726e56f25a7044fbf709c4d4ab958b2b9713536d8a4a971a	1388	0	0		0	0	Coverage is not saturated fade times two minus threshold
+f65427e73e2e9420726e56f25a7044fbf709c4d4ab958b2b9713536d8a4a971a	17372	0	0		0	0	Coverage is not saturated fade times two minus threshold
+f65427e73e2e9420726e56f25a7044fbf709c4d4ab958b2b9713536d8a4a971a	17480	0	0		0	0	Coverage is not saturated fade times two minus threshold
+f80271cad53565c1cf8e0cc4642273a71d1e3c2c1eb8415fba6a98a83fc5d6e5	5820	1	1	5128,	1	1	
+f805de874830ca4b7e9c1e2964c4f50e502d8fde102d541ef6d31c2ff88ee275	4156	1	1	3464,	1	1	
+f805de874830ca4b7e9c1e2964c4f50e502d8fde102d541ef6d31c2ff88ee275	8192	1	1	7788,	1	1	
+f8999c346ef5cc6dd94279a4a22ecd22cb0d03bd71d85954663111c26da9d12d	5804	1	1	5112,	1	1	
+f985574b52153d366cf53645a1ef1de7b8634f3cbd21c41f14bc29500db76803	22864	1	1	22172,	1	1	
+fbdd40799c55d88a69284cf6de12c6acc837a774fec86d9efd5e6b75507df3c5	5804	1	1	5112,	1	1	
+fc1aa171d1523fc4c79d7273a51b977aab5611241d8ebacad97e9bf15aa50c89	5820	1	1	5128,	1	1	
+fc90997ea7b4995f5fb726af7d77e6af21105676c75ed6a27d67e6406b4c257e	24960	1	1	24268,	1	2	
+fc90997ea7b4995f5fb726af7d77e6af21105676c75ed6a27d67e6406b4c257e	27484	1	1	27080,	1	1	
+fc90997ea7b4995f5fb726af7d77e6af21105676c75ed6a27d67e6406b4c257e	30816	0	0		0	0	Coverage is not saturated fade times two minus threshold
+fc90997ea7b4995f5fb726af7d77e6af21105676c75ed6a27d67e6406b4c257e	30924	0	0		0	0	Coverage is not saturated fade times two minus threshold
+ff0a6b6622364516f4be73f76657f305df9d4ba93a9964cb06862c4a28160e28	5804	1	1	5112,	1	1	
+ff74263a7acb8b029b9f9992ed2ded7cf6ae43db3fe6bca740fc326ee88a5437	5804	1	1	5112,	1	1	

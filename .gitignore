@@ -5,6 +5,9 @@
 /dist/
 /_deps/
 /review-patches/
+!/src/dev/dx11/
+!/tests/dx11/fixtures/dxbc_capture_baseline.tsv
+!/tests/dx11/fixtures/dxbc_fade_evidence_baseline.tsv
 
 *.addon64
 *.dll
@@ -34,6 +37,7 @@ compile_commands.json
 *.VC.opendb
 
 # Local files
+__pycache__/
 *.log
 *.tmp
 *.bak

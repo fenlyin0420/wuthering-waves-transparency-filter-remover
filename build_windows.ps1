@@ -180,7 +180,12 @@ $testTargets = @(
     'single_flight_cache_tests',
     'memory_telemetry_tests',
     'trace_submission_presence_tests',
-    'complete_dxil_validation_tests'
+    'complete_dxil_validation_tests',
+    'dx11_shader_capture_tests',
+    'dx11_replacement_state_tests',
+    'dxbc_program_tests',
+    'dxbc_data_flow_tests',
+    'dxbc_fade_evidence_tests'
 )
 
 Write-Host 'Compiling Release test targets...'
@@ -265,6 +270,10 @@ Install only one folder at a time:
 The public release asset is the production add-on in dist\release together
 with WuwaTFR.ini and WuwaTFR.dxcompiler.dll. Developer diagnostics are not
 normal user features and are not part of the release package.
+
+DX11: Dev supports read-only pixel shader collection only.
+Set Dump=1 and an absolute DumpPath in WuwaTFR.ini before starting the game.
+DX11 transparency removal and the DX12 trace/manual capture tools are not supported.
 '@ | Set-Content -Encoding UTF8 (Join-Path $distDev 'FIRST_TEST.txt')
 
 Write-Host ''

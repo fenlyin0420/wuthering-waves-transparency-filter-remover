@@ -203,6 +203,7 @@ if(WIN32)
         list(APPEND addon_sources
           src/dxil_dither_diagnostic.cpp
           src/dev/capture/descriptor_table_state.cpp
+          src/dev/dx11/dx11_shader_capture.cpp
           src/dev/capture/fade_control_runtime.cpp
           src/dev/capture/fade_control_snapshot.cpp
           src/dev/capture/fade_control_state.cpp
@@ -218,6 +219,8 @@ if(WIN32)
           src/dev/dev_module.cpp
           src/dev/dev_overlay.cpp
           src/dev/dev_runtime.cpp
+            src/dev/dx11/dx11_capture_events.cpp
+            src/dev/dx11/dx11_experimental_runtime.cpp
           )
       else()
         list(APPEND addon_sources
@@ -241,6 +244,9 @@ if(WIN32)
         target_link_options(${TARGET_NAME} PRIVATE /OPT:REF /OPT:ICF)
       endif()
       target_link_libraries(${TARGET_NAME} PRIVATE Psapi)
+      if(DEVTOOLS_VALUE)
+        target_link_libraries(${TARGET_NAME} PRIVATE bcrypt)
+      endif()
       set_target_properties(${TARGET_NAME} PROPERTIES
         PREFIX ""
         SUFFIX ".addon64"
@@ -253,6 +259,58 @@ if(WIN32)
 
     # Developer target reserved for diagnostics.
     add_wuwa_addon(WuwaTFRDev WuwaTFRDev 1)
+
+    add_executable(dx11_shader_capture_tests
+      tests/dx11/test_dx11_shader_capture.cpp
+      src/dev/dx11/dx11_shader_capture.cpp)
+    target_include_directories(dx11_shader_capture_tests PRIVATE src tests "${RESHADE_INCLUDE_DIR}")
+    target_compile_definitions(dx11_shader_capture_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_link_libraries(dx11_shader_capture_tests PRIVATE bcrypt d3dcompiler Threads::Threads)
+    add_test(NAME dx11_shader_capture_tests COMMAND dx11_shader_capture_tests)
+
+    add_executable(dx11_replacement_state_tests tests/dx11/test_dx11_replacement_state.cpp)
+    target_include_directories(dx11_replacement_state_tests PRIVATE src tests)
+    target_compile_definitions(dx11_replacement_state_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_link_libraries(dx11_replacement_state_tests PRIVATE d3d11 d3dcompiler Threads::Threads)
+    add_test(NAME dx11_replacement_state_tests COMMAND dx11_replacement_state_tests)
+
+      add_library(dxbc_analysis STATIC
+      src/dx11/dxbc_program.cpp
+      src/dx11/dxbc_data_flow.cpp
+      src/dx11/dxbc_value_slice.cpp
+      src/dx11/dxbc_fade_evidence.cpp
+      "${DXC_INCLUDE_DIR}/../lib/DxilHash/DxilHash.cpp")
+    target_include_directories(dxbc_analysis PUBLIC src PRIVATE "${DXC_INCLUDE_DIR}")
+      target_compile_definitions(dxbc_analysis PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+      target_include_directories(WuwaTFRDev PRIVATE "${DXC_INCLUDE_DIR}")
+      target_link_libraries(WuwaTFRDev PRIVATE dxbc_analysis)
+
+    add_executable(dxbc_program_tests tests/dx11/test_dxbc_program.cpp)
+    target_include_directories(dxbc_program_tests PRIVATE tests "${DXC_INCLUDE_DIR}")
+    target_compile_definitions(dxbc_program_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_link_libraries(dxbc_program_tests PRIVATE dxbc_analysis)
+    add_test(NAME dxbc_program_tests COMMAND dxbc_program_tests)
+
+    add_executable(dxbc_data_flow_tests tests/dx11/test_dxbc_data_flow.cpp)
+    target_include_directories(dxbc_data_flow_tests PRIVATE tests "${DXC_INCLUDE_DIR}")
+    target_compile_definitions(dxbc_data_flow_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_link_libraries(dxbc_data_flow_tests PRIVATE dxbc_analysis)
+    add_test(NAME dxbc_data_flow_tests COMMAND dxbc_data_flow_tests)
+
+    add_executable(dxbc_fade_evidence_tests tests/dx11/test_dxbc_fade_evidence.cpp)
+    target_include_directories(dxbc_fade_evidence_tests PRIVATE tests "${DXC_INCLUDE_DIR}")
+    target_compile_definitions(dxbc_fade_evidence_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_link_libraries(dxbc_fade_evidence_tests PRIVATE dxbc_analysis)
+    add_test(NAME dxbc_fade_evidence_tests COMMAND dxbc_fade_evidence_tests)
+
+    add_executable(dxbc_corpus_audit EXCLUDE_FROM_ALL tools/dx11/dxbc_corpus_audit.cpp)
+    target_compile_definitions(dxbc_corpus_audit PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_link_libraries(dxbc_corpus_audit PRIVATE dxbc_analysis bcrypt)
+
+    add_executable(dx11_operand_probe EXCLUDE_FROM_ALL tools/dx11/dx11_operand_probe.cpp)
+    target_include_directories(dx11_operand_probe PRIVATE "${DXC_INCLUDE_DIR}")
+    target_compile_definitions(dx11_operand_probe PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_link_libraries(dx11_operand_probe PRIVATE dxbc_analysis bcrypt d3dcompiler d3d11)
 
     if(DXC_RUNTIME_DIR)
       add_executable(complete_dxil_validation_tests
