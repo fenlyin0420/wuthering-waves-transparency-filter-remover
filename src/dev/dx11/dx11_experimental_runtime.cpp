@@ -32,6 +32,9 @@ std::atomic<std::uint64_t> g_matched{0}, g_created{0}, g_failed{0};
 std::atomic<std::uint64_t> g_replaced_draws{0}, g_unmatched_draws{0};
 std::atomic<std::uint64_t> g_deferred_draws{0}, g_destroyed{0};
 
+constexpr std::size_t kMaxShaderBytes = 64 * 1024 * 1024;
+thread_local std::vector<std::uint8_t> g_pending_patched, g_pending_original;
+
 struct InternalEvent {
   bool previous = g_dev_runtime_internal_pipeline_event;
   InternalEvent() { g_dev_runtime_internal_pipeline_event = true; }
@@ -111,36 +114,58 @@ bool Prepare(const shader_desc& original, std::vector<std::uint8_t>& output) {
 }
 
 
-void OnInit(device* owner, pipeline_layout layout, std::uint32_t count,
-    const pipeline_subobject* subobjects, pipeline application) {
+bool OnCreate(device* owner, pipeline_layout, std::uint32_t count,
+    const pipeline_subobject* subobjects) {
+  g_pending_original.clear();
   if (g_dev_runtime_internal_pipeline_event || !g_enabled || !owner ||
-      owner->get_api() != device_api::d3d11 || !application.handle ||
-      count != 1 || !subobjects || subobjects[0].count != 1 ||
-      subobjects[0].type != pipeline_subobject_type::pixel_shader || !subobjects[0].data) return;
+      owner->get_api() != device_api::d3d11 || count != 1 || !subobjects ||
+      subobjects[0].count != 1 ||
+      subobjects[0].type != pipeline_subobject_type::pixel_shader || !subobjects[0].data)
+    return false;
+  auto& desc = *const_cast<shader_desc*>(static_cast<const shader_desc*>(subobjects[0].data));
+  if (!desc.code || !desc.code_size || desc.code_size > kMaxShaderBytes) return false;
+  try {
+    std::vector<std::uint8_t> patched;
+    if (!Prepare(desc, patched)) return false;
+    const auto* begin = static_cast<const std::uint8_t*>(desc.code);
+    g_pending_original.assign(begin, begin + desc.code_size);
+    g_pending_patched = std::move(patched);
+    desc.code = g_pending_patched.data();
+    desc.code_size = g_pending_patched.size();
+    return true;
+  } catch (...) {
+    g_pending_original.clear();
+    ++g_failed;
+    return false;
+  }
+}
+
+void OnInit(device* owner, pipeline_layout layout, std::uint32_t,
+    const pipeline_subobject*, pipeline application) {
+  std::vector<std::uint8_t> original;
+  original.swap(g_pending_original);
+  if (g_dev_runtime_internal_pipeline_event || !g_enabled || !owner ||
+      owner->get_api() != device_api::d3d11 || !application.handle || original.empty()) return;
   InternalEvent internal;
   const Dx11ReplacementState::Key key{reinterpret_cast<std::uintptr_t>(owner),
       reinterpret_cast<ID3D11PixelShader*>(application.handle)};
   g_replacements.Erase(key);
   try {
-    const auto& original = *static_cast<const shader_desc*>(subobjects[0].data);
-    if (!original.code || !original.code_size || original.code_size > 64 * 1024 * 1024) return;
-    std::vector<std::uint8_t> patched;
-    if (!Prepare(original, patched)) return;
-    shader_desc replacement_shader = original;
-    replacement_shader.code = patched.data();
-    replacement_shader.code_size = patched.size();
-    const pipeline_subobject replacement_subobject{
-        pipeline_subobject_type::pixel_shader, 1, &replacement_shader};
-    pipeline replacement{};
-    if (!owner->create_pipeline(layout, 1, &replacement_subobject, &replacement) ||
-        !replacement.handle) { ++g_failed; return; }
-    if (replacement.handle & 1) {
-      owner->destroy_pipeline(replacement);
+    shader_desc original_shader{};
+    original_shader.code = original.data();
+    original_shader.code_size = original.size();
+    const pipeline_subobject original_subobject{
+        pipeline_subobject_type::pixel_shader, 1, &original_shader};
+    pipeline retained{};
+    if (!owner->create_pipeline(layout, 1, &original_subobject, &retained) ||
+        !retained.handle) { ++g_failed; return; }
+    if (retained.handle & 1) {
+      owner->destroy_pipeline(retained);
       ++g_failed;
       return;
     }
     Dx11ReplacementState::Shader shader;
-    shader.Attach(reinterpret_cast<ID3D11PixelShader*>(replacement.handle));
+    shader.Attach(reinterpret_cast<ID3D11PixelShader*>(retained.handle));
     g_replacements.Set(key, std::move(shader));
     ++g_created;
   } catch (...) {
@@ -167,7 +192,7 @@ template<class Draw>
 bool ReplaceDraw(command_list* list, Draw&& draw) {
   if (g_dev_runtime_internal_pipeline_event || !g_enabled || !list ||
       list->get_device()->get_api() != device_api::d3d11 ||
-      !g_dev_antifade_runtime.enabled()) return false;
+      g_dev_antifade_runtime.enabled()) return false;
   auto* context = reinterpret_cast<ID3D11DeviceContext*>(list->get_native());
   if (!context) return false;
   if (context->GetType() != D3D11_DEVICE_CONTEXT_IMMEDIATE) {
@@ -221,6 +246,7 @@ void InitializeDx11ExperimentalRuntime() {
 }
 
 void RegisterDx11ExperimentalRuntimeEvents() {
+  reshade::register_event<reshade::addon_event::create_pipeline>(OnCreate);
   reshade::register_event<reshade::addon_event::init_pipeline>(OnInit);
   reshade::register_event<reshade::addon_event::destroy_pipeline>(OnDestroy);
   reshade::register_event<reshade::addon_event::destroy_device>(OnDestroyDevice);
@@ -237,15 +263,15 @@ void DrawDx11ExperimentalRuntimeOverlay() {
   }
   ImGui::Text("DX11 experimental patch: %s",
       g_enabled && g_dev_antifade_runtime.enabled() ? "ON" : "OFF");
-  ImGui::Text("match events=%llu created=%llu failed=%llu live=%llu",
+  ImGui::Text("patched at creation=%llu originals retained=%llu failed=%llu live=%llu",
       static_cast<unsigned long long>(g_matched.load()), static_cast<unsigned long long>(g_created.load()),
       static_cast<unsigned long long>(g_failed.load()), static_cast<unsigned long long>(g_replacements.Size()));
-  ImGui::Text("draws: replaced=%llu unmatched/unsupported=%llu deferred skipped=%llu",
+  ImGui::Text("restore draws while off: restored=%llu other=%llu deferred skipped=%llu",
       static_cast<unsigned long long>(g_replaced_draws.load()),
       static_cast<unsigned long long>(g_unmatched_draws.load()),
       static_cast<unsigned long long>(g_deferred_draws.load()));
   ImGui::Text("destruction events=%llu", static_cast<unsigned long long>(g_destroyed.load()));
-  ImGui::TextDisabled("Per-draw replacement; original PS restored. Operand sampling disabled.");
+  ImGui::TextDisabled("Patched at shader creation. Per-draw work only while disabled.");
 }
 
 }
