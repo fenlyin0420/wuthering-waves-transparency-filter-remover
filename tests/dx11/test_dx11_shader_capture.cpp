@@ -3,12 +3,14 @@
 
 #include "test_check.hpp"
 #include "dev/dx11/dx11_capture_events.hpp"
+#include "dev/dx11/dx11_content_digest.hpp"
 
 #include <Windows.h>
 #include <d3dcompiler.h>
 #include <wrl/client.h>
 
 #include <array>
+#include <algorithm>
 #include <cstring>
 #include <fstream>
 #include <iterator>
@@ -35,6 +37,15 @@ std::vector<std::uint8_t> Compile(const char* source) {
 }
 
 int main() {
+  const std::array<std::uint8_t, 24> first{
+      'D', 'X', 'B', 'C', 1, 2, 3, 4, 5, 6, 7, 8,
+      9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
+  auto changed = first;
+  changed.back() ^= 1;
+  CHECK(std::equal(first.begin() + 4, first.begin() + 20, changed.begin() + 4));
+  const auto first_digest = DigestDx11Content(first);
+  const auto changed_digest = DigestDx11Content(changed);
+  CHECK(first_digest && changed_digest && *first_digest != *changed_digest);
   FILETIME now{};
   GetSystemTimeAsFileTime(&now);
   const auto root = std::filesystem::current_path() / "dx11-capture-tests" /
@@ -74,6 +85,20 @@ int main() {
   CHECK(capture.Capture(shader.data(), shader.size(), 1, 0) == Dx11CaptureResult::Ignored);
   CHECK(capture.Snapshot().directory.empty());
   CHECK(observe(true, false, device_api::d3d11, 1, &subobject) == Dx11CaptureResult::Captured);
+  Dx11ShaderCapture original_override(root, "test-build");
+  desc.code = other.data();
+  desc.code_size = other.size();
+  CHECK(CaptureDx11Pipeline(original_override, true, false, device_api::d3d11,
+      1, 2, 1, &subobject, shader) == Dx11CaptureResult::Captured);
+  bool override_saved = false;
+  for (const auto& entry :
+      std::filesystem::directory_iterator(original_override.Snapshot().directory)) {
+    if (entry.path().extension() == ".bin")
+      override_saved = Read(entry.path()) == original;
+  }
+  CHECK(override_saved);
+  desc.code = shader.data();
+  desc.code_size = shader.size();
   std::vector<std::thread> threads;
   for (int i = 0; i != 12; ++i) {
     threads.emplace_back([&, i] {

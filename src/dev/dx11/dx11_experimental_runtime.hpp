@@ -5,10 +5,15 @@
 
 #include <reshade.hpp>
 
+#include <cstdint>
+#include <span>
+
 namespace wuwa_tfr::dev {
 
 void InitializeDx11ExperimentalRuntime();
 void RegisterDx11ExperimentalRuntimeEvents();
 void DrawDx11ExperimentalRuntimeOverlay();
+std::span<const std::uint8_t> Dx11OriginalShaderForCapture(
+    reshade::api::device* owner) noexcept;
 
 }

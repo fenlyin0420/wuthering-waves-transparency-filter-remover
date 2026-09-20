@@ -19,6 +19,7 @@
 #include "addon_shared.hpp"
 #include "dx11/dxbc_fade_patch.hpp"
 #include "dev/dev_runtime.hpp"
+#include "dev/dx11/dx11_content_digest.hpp"
 #include "dev/dx11/dx11_replacement_state.hpp"
 
 namespace wuwa_tfr::dev {
@@ -37,22 +38,23 @@ constexpr std::size_t kMaxCacheEntries = 16384;
 
 struct PendingPatch {
   std::uintptr_t device = 0;
+  std::vector<std::uint8_t> original;
   std::vector<std::uint8_t> patched;
   Dx11ReplacementState::Prepared recovery;
 };
 
 thread_local PendingPatch g_pending;
 
-using Digest = std::array<std::uint32_t, 4>;
 struct DigestHash {
-  std::size_t operator()(const Digest& value) const noexcept {
+  std::size_t operator()(const Dx11ContentDigest& value) const noexcept {
     std::size_t result = 1469598103934665603ull;
-    for (const auto word : value) result = (result ^ word) * 1099511628211ull;
+    for (const auto byte : value) result = (result ^ byte) * 1099511628211ull;
     return result;
   }
 };
 std::mutex g_cache_mutex;
-std::unordered_map<Digest, std::shared_ptr<const std::vector<std::uint8_t>>, DigestHash> g_cache;
+std::unordered_map<Dx11ContentDigest,
+    std::shared_ptr<const std::vector<std::uint8_t>>, DigestHash> g_cache;
 std::atomic<std::uint64_t> g_cache_hits{0}, g_analyzed{0};
 
 struct InternalEvent {
@@ -64,11 +66,11 @@ struct InternalEvent {
 bool Prepare(const shader_desc& original, std::vector<std::uint8_t>& output) {
   const auto* bytes = static_cast<const std::uint8_t*>(original.code);
   if (original.code_size < 20) return false;
-  Digest digest{};
-  std::memcpy(digest.data(), bytes + 4, sizeof(digest));
+  const auto digest = DigestDx11Content({bytes, original.code_size});
+  if (!digest) return false;
   {
     std::lock_guard lock(g_cache_mutex);
-    if (const auto it = g_cache.find(digest); it != g_cache.end()) {
+    if (const auto it = g_cache.find(*digest); it != g_cache.end()) {
       ++g_cache_hits;
       if (!it->second) return false;
       output = *it->second;
@@ -83,7 +85,7 @@ bool Prepare(const shader_desc& original, std::vector<std::uint8_t>& output) {
   {
     std::lock_guard lock(g_cache_mutex);
     if (g_cache.size() < kMaxCacheEntries)
-      g_cache.emplace(digest, matched
+      g_cache.emplace(*digest, matched
           ? std::make_shared<const std::vector<std::uint8_t>>(output)
           : std::shared_ptr<const std::vector<std::uint8_t>>{});
   }
@@ -127,6 +129,8 @@ bool OnCreate(device* owner, pipeline_layout layout, std::uint32_t count,
     if (recovery.empty()) { ++g_failed; return false; }
     PendingPatch pending;
     pending.device = reinterpret_cast<std::uintptr_t>(owner);
+    pending.original.assign(static_cast<const std::uint8_t*>(desc.code),
+        static_cast<const std::uint8_t*>(desc.code) + desc.code_size);
     pending.patched = std::move(patched);
     pending.recovery = std::move(recovery);
     g_pending = std::move(pending);
@@ -219,6 +223,12 @@ bool OnIndirect(command_list* list, indirect_command type, resource buffer,
   });
 }
 
+}
+
+std::span<const std::uint8_t> Dx11OriginalShaderForCapture(
+    device* owner) noexcept {
+  if (!owner || g_pending.device != reinterpret_cast<std::uintptr_t>(owner)) return {};
+  return g_pending.original;
 }
 
 void InitializeDx11ExperimentalRuntime() {

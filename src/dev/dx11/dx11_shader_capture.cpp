@@ -2,9 +2,9 @@
 // Copyright (C) 2026 WuwaTFR contributors
 
 #include "dev/dx11/dx11_shader_capture.hpp"
+#include "dev/dx11/dx11_content_digest.hpp"
 
 #include <Windows.h>
-#include <bcrypt.h>
 #include <d3dcompiler.h>
 #include <wrl/client.h>
 
@@ -27,15 +27,12 @@ struct SystemCompiler {
 };
 
 std::string Digest(std::span<const std::uint8_t> bytes) {
-  std::array<unsigned char, 32> digest{};
-  if (BCryptHash(BCRYPT_SHA256_ALG_HANDLE, nullptr, 0,
-          const_cast<PUCHAR>(bytes.data()), static_cast<ULONG>(bytes.size()),
-          digest.data(), static_cast<ULONG>(digest.size())) < 0)
-    throw std::runtime_error("SHA-256 failed");
+  const auto digest = DigestDx11Content(bytes);
+  if (!digest) throw std::runtime_error("SHA-256 failed");
   constexpr char hex[] = "0123456789abcdef";
   std::string result;
   result.reserve(64);
-  for (const auto value : digest) {
+  for (const auto value : *digest) {
     result.push_back(hex[value >> 4]);
     result.push_back(hex[value & 15]);
   }

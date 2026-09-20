@@ -10,6 +10,7 @@
 #include "dev/dev_inspection.hpp"
 #include "dev/dev_runtime.hpp"
 #include "dev/diagnostics/dev_diagnostics.hpp"
+#include "dev/dx11/dx11_experimental_runtime.hpp"
 
 namespace wuwa_tfr::dev {
 namespace {
@@ -22,7 +23,7 @@ void OnInitDx11CapturePipeline(reshade::api::device* owner,
   if (!g_dx11_capture || !owner) return;
   const auto result = CaptureDx11Pipeline(*g_dx11_capture, g_target_process,
       g_dev_runtime_internal_pipeline_event, owner->get_api(), DeviceKey(owner),
-      pipeline.handle, count, subobjects);
+      pipeline.handle, count, subobjects, Dx11OriginalShaderForCapture(owner));
   if (result == Dx11CaptureResult::Failed || result == Dx11CaptureResult::LimitReached) {
     const auto snapshot = g_dx11_capture->Snapshot();
     const auto errors = snapshot.failures + snapshot.limits_reached;

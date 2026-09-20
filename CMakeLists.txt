@@ -203,6 +203,7 @@ if(WIN32)
         list(APPEND addon_sources
           src/dxil_dither_diagnostic.cpp
           src/dev/capture/descriptor_table_state.cpp
+          src/dev/dx11/dx11_content_digest.cpp
           src/dev/dx11/dx11_shader_capture.cpp
           src/dev/capture/fade_control_runtime.cpp
           src/dev/capture/fade_control_snapshot.cpp
@@ -262,6 +263,7 @@ if(WIN32)
 
     add_executable(dx11_shader_capture_tests
       tests/dx11/test_dx11_shader_capture.cpp
+      src/dev/dx11/dx11_content_digest.cpp
       src/dev/dx11/dx11_shader_capture.cpp)
     target_include_directories(dx11_shader_capture_tests PRIVATE src tests "${RESHADE_INCLUDE_DIR}")
     target_compile_definitions(dx11_shader_capture_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
