@@ -7,10 +7,11 @@
 #include <memory>
 
 #include "addon_shared.hpp"
+#include "internal_pipeline_event.hpp"
 #include "dev/dev_inspection.hpp"
 #include "dev/dev_runtime.hpp"
 #include "dev/diagnostics/dev_diagnostics.hpp"
-#include "dev/dx11/dx11_experimental_runtime.hpp"
+#include "dx11/dx11_replacement_runtime.hpp"
 
 namespace wuwa_tfr::dev {
 namespace {
@@ -22,8 +23,9 @@ void OnInitDx11CapturePipeline(reshade::api::device* owner,
     const reshade::api::pipeline_subobject* subobjects, reshade::api::pipeline pipeline) {
   if (!g_dx11_capture || !owner) return;
   const auto result = CaptureDx11Pipeline(*g_dx11_capture, g_target_process,
-      g_dev_runtime_internal_pipeline_event, owner->get_api(), DeviceKey(owner),
-      pipeline.handle, count, subobjects, Dx11OriginalShaderForCapture(owner));
+      IsInternalPipelineEvent(), owner->get_api(), DeviceKey(owner),
+      pipeline.handle, count, subobjects,
+      dx11::ReplacementRuntime().original_bytecode_for_capture(owner));
   if (result == Dx11CaptureResult::Failed || result == Dx11CaptureResult::LimitReached) {
     const auto snapshot = g_dx11_capture->Snapshot();
     const auto errors = snapshot.failures + snapshot.limits_reached;
@@ -46,8 +48,8 @@ void RegisterDx11CaptureEvents() {
 }
 
 void DrawDx11CaptureOverlay() {
-  ImGui::TextUnformatted("DX11: read-only pixel shader capture; no replacement");
-  ImGui::TextDisabled("DXIL matching, trace and manual capture controls below are DX12-only.");
+  ImGui::TextUnformatted("DX11: read-only pixel shader capture of the bytecode the game supplied");
+  ImGui::TextDisabled("Trace, manual capture and fade-control sampling below are DX12-only.");
   if (!g_dx11_capture) {
     ImGui::TextDisabled("Set Dump=1 and an absolute DumpPath before starting the game.");
     return;

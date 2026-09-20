@@ -5,29 +5,13 @@
 
 #include "addon_shared.hpp"
 #include "dev/dev_inspection.hpp"
+#include "internal_pipeline_event.hpp"
 
 using namespace reshade::api;
 
 namespace wuwa_tfr::dev {
 
-namespace {
-class ScopedInternalPipelineEvent {
- public:
-  ScopedInternalPipelineEvent()
-      : previous_(g_dev_runtime_internal_pipeline_event) {
-    g_dev_runtime_internal_pipeline_event = true;
-  }
-  ~ScopedInternalPipelineEvent() {
-    g_dev_runtime_internal_pipeline_event = previous_;
-  }
-
- private:
-  bool previous_;
-};
-}  // namespace
-
 FadePrimitiveRuntime g_dev_antifade_runtime;
-thread_local bool g_dev_runtime_internal_pipeline_event = false;
 
 void InitializeDevRuntime() {
   g_dev_antifade_runtime.set_dxc_runtime_directory(g_addon_directory);

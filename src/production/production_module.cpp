@@ -13,6 +13,7 @@
 #include <string_view>
 
 #include "addon_shared.hpp"
+#include "dx11/dx11_replacement_runtime.hpp"
 #include "fade_primitive_runtime.hpp"
 #include "memory_telemetry.hpp"
 
@@ -21,7 +22,7 @@ using namespace reshade::api;
 extern "C" __declspec(dllexport) const char* NAME =
     "WuwaTFR";
 extern "C" __declspec(dllexport) const char* DESCRIPTION =
-    "Automatic verified camera-proximity transparency removal for Wuthering Waves DX12.";
+    "Automatic verified camera-proximity transparency removal for Wuthering Waves.";
 
 namespace wuwa_tfr::variant {
 
@@ -146,14 +147,24 @@ void OnPublicMemoryTelemetryPresent(
       [] { EmitPublicMemoryTelemetryPresent(); });
 }
 
+void SetTransparencyFilterRemoval(bool enabled) {
+  // One user-facing feature, two backends: DX12 replaces DXIL pipelines, DX11
+  // patches DXBC pixel shaders at creation and restores the original per draw
+  // while disabled.
+  g_public_antifade_runtime.set_enabled(enabled);
+  wuwa_tfr::dx11::ReplacementRuntime().set_enabled(enabled);
+}
+
 }  // namespace
 
 void InitializeVariant() {
   g_public_antifade_runtime.set_dxc_runtime_directory(g_addon_directory);
-  g_public_antifade_runtime.set_enabled(wuwa_tfr::ConfigFlag(L"EnableTFR", true));
+  wuwa_tfr::dx11::ReplacementRuntime().set_active(g_target_process);
+  SetTransparencyFilterRemoval(wuwa_tfr::ConfigFlag(L"EnableTFR", true));
 }
 
 void RegisterVariantEvents() {
+  wuwa_tfr::dx11::RegisterReplacementEvents();
   reshade::register_event<reshade::addon_event::init_device>(
       OnInitPublicDevice);
   reshade::register_event<reshade::addon_event::destroy_device>(
@@ -172,9 +183,14 @@ void DrawVariantOverlay() {
   ImGui::TextUnformatted("Automatic verified transparency-filter matching");
   bool antifade_enabled = g_public_antifade_runtime.enabled();
   if (ImGui::Checkbox("Remove Transparency Filter", &antifade_enabled)) {
-    g_public_antifade_runtime.set_enabled(antifade_enabled);
+    SetTransparencyFilterRemoval(antifade_enabled);
     wuwa_tfr::SaveConfigFlag(L"EnableTFR", antifade_enabled);
   }
+  const auto dx11_snapshot = wuwa_tfr::dx11::ReplacementRuntime().snapshot();
+  if (dx11_snapshot.matched != 0 || dx11_snapshot.failed != 0)
+    ImGui::Text("DX11 shaders patched: %llu | not applied: %llu",
+        static_cast<unsigned long long>(dx11_snapshot.published),
+        static_cast<unsigned long long>(dx11_snapshot.failed));
   bool memory_telemetry_enabled = g_memory_telemetry.enabled();
   if (ImGui::Checkbox("Log memory telemetry (10 s)", &memory_telemetry_enabled))
     g_memory_telemetry.SetEnabled(memory_telemetry_enabled);
@@ -187,6 +203,7 @@ void LogVariantStartup() {
       std::string("loaded automatic transparency-removal runtime") +
       "; version=" WUWA_TFR_VERSION +
       "; build=" WUWA_TFR_BUILD_COMMIT +
+      "; backends=dx12-dxil+dx11-dxbc" +
       "; devtools=not-compiled" +
       "; config=" + ConfigPath().string());
 }

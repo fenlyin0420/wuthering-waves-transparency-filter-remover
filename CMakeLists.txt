@@ -189,9 +189,21 @@ if(WIN32)
   if(RESHADE_INCLUDE_DIR AND DXC_INCLUDE_DIR AND IMGUI_INCLUDE_DIR)
     set(DXC_RUNTIME_DIR "" CACHE PATH
       "Directory containing the pinned x64 dxcompiler.dll and dxil.dll")
+    add_library(dxbc_analysis STATIC
+      src/dx11/dxbc_program.cpp
+      src/dx11/dxbc_data_flow.cpp
+      src/dx11/dxbc_value_slice.cpp
+      src/dx11/dxbc_fade_evidence.cpp
+      src/dx11/dxbc_fade_patch.cpp
+      "${DXC_INCLUDE_DIR}/../lib/DxilHash/DxilHash.cpp")
+    target_include_directories(dxbc_analysis PUBLIC src PRIVATE "${DXC_INCLUDE_DIR}")
+    target_compile_definitions(dxbc_analysis PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+
     function(add_wuwa_addon TARGET_NAME OUTPUT_NAME DEVTOOLS_VALUE)
       set(addon_sources
         src/addon.cpp
+        src/dx11/dx11_content_digest.cpp
+        src/dx11/dx11_replacement_runtime.cpp
         src/dxc_bridge.cpp
         src/dxil_ir_lexer.cpp
         src/fade_primitive_detector.cpp
@@ -203,7 +215,6 @@ if(WIN32)
         list(APPEND addon_sources
           src/dxil_dither_diagnostic.cpp
           src/dev/capture/descriptor_table_state.cpp
-          src/dev/dx11/dx11_content_digest.cpp
           src/dev/dx11/dx11_shader_capture.cpp
           src/dev/capture/fade_control_runtime.cpp
           src/dev/capture/fade_control_snapshot.cpp
@@ -220,8 +231,8 @@ if(WIN32)
           src/dev/dev_module.cpp
           src/dev/dev_overlay.cpp
           src/dev/dev_runtime.cpp
-            src/dev/dx11/dx11_capture_events.cpp
-            src/dev/dx11/dx11_experimental_runtime.cpp
+          src/dev/dx11/dx11_capture_events.cpp
+          src/dev/dx11/dx11_replacement_events.cpp
           )
       else()
         list(APPEND addon_sources
@@ -244,10 +255,9 @@ if(WIN32)
         target_compile_options(${TARGET_NAME} PRIVATE /Gy /Gw)
         target_link_options(${TARGET_NAME} PRIVATE /OPT:REF /OPT:ICF)
       endif()
-      target_link_libraries(${TARGET_NAME} PRIVATE Psapi)
-      if(DEVTOOLS_VALUE)
-        target_link_libraries(${TARGET_NAME} PRIVATE bcrypt)
-      endif()
+      # Both variants run the canonical DX11 replacement runtime: it needs the
+      # structural analysis library and SHA-256 for computed shader identity.
+      target_link_libraries(${TARGET_NAME} PRIVATE Psapi bcrypt dxbc_analysis)
       set_target_properties(${TARGET_NAME} PROPERTIES
         PREFIX ""
         SUFFIX ".addon64"
@@ -263,30 +273,26 @@ if(WIN32)
 
     add_executable(dx11_shader_capture_tests
       tests/dx11/test_dx11_shader_capture.cpp
-      src/dev/dx11/dx11_content_digest.cpp
+      src/dx11/dx11_content_digest.cpp
       src/dev/dx11/dx11_shader_capture.cpp)
     target_include_directories(dx11_shader_capture_tests PRIVATE src tests "${RESHADE_INCLUDE_DIR}")
     target_compile_definitions(dx11_shader_capture_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
     target_link_libraries(dx11_shader_capture_tests PRIVATE bcrypt d3dcompiler Threads::Threads)
     add_test(NAME dx11_shader_capture_tests COMMAND dx11_shader_capture_tests)
 
+    add_executable(dx11_patch_cache_tests
+      tests/dx11/test_dx11_patch_cache.cpp
+      src/dx11/dx11_content_digest.cpp)
+    target_include_directories(dx11_patch_cache_tests PRIVATE src tests)
+    target_compile_definitions(dx11_patch_cache_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_link_libraries(dx11_patch_cache_tests PRIVATE bcrypt Threads::Threads)
+    add_test(NAME dx11_patch_cache_tests COMMAND dx11_patch_cache_tests)
+
     add_executable(dx11_replacement_state_tests tests/dx11/test_dx11_replacement_state.cpp)
     target_include_directories(dx11_replacement_state_tests PRIVATE src tests)
     target_compile_definitions(dx11_replacement_state_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
     target_link_libraries(dx11_replacement_state_tests PRIVATE d3d11 d3dcompiler Threads::Threads)
     add_test(NAME dx11_replacement_state_tests COMMAND dx11_replacement_state_tests)
-
-      add_library(dxbc_analysis STATIC
-      src/dx11/dxbc_program.cpp
-      src/dx11/dxbc_data_flow.cpp
-      src/dx11/dxbc_value_slice.cpp
-      src/dx11/dxbc_fade_evidence.cpp
-      src/dx11/dxbc_fade_patch.cpp
-      "${DXC_INCLUDE_DIR}/../lib/DxilHash/DxilHash.cpp")
-    target_include_directories(dxbc_analysis PUBLIC src PRIVATE "${DXC_INCLUDE_DIR}")
-      target_compile_definitions(dxbc_analysis PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
-      target_include_directories(WuwaTFRDev PRIVATE "${DXC_INCLUDE_DIR}")
-      target_link_libraries(WuwaTFRDev PRIVATE dxbc_analysis)
 
     add_executable(dxbc_program_tests tests/dx11/test_dxbc_program.cpp)
     target_include_directories(dxbc_program_tests PRIVATE tests "${DXC_INCLUDE_DIR}")

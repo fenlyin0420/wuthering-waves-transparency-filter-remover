@@ -2,14 +2,14 @@
 // Copyright (C) 2026 WuwaTFR contributors
 
 #include "test_check.hpp"
-#include "dev/dx11/dx11_replacement_state.hpp"
+#include "dx11/dx11_replacement_state.hpp"
 #include <d3dcompiler.h>
 #include <cstring>
 #include <stdexcept>
 #include <thread>
 
 using Microsoft::WRL::ComPtr;
-using namespace wuwa_tfr::dev;
+using namespace wuwa_tfr::dx11;
 
 int main() {
   ComPtr<ID3D11Device> device;

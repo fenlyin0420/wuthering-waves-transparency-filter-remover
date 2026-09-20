@@ -1,8 +1,9 @@
 # WuwaTFR — Wuthering Waves Transparency Filter Remover
 
-WuwaTFR is a ReShade add-on for Wuthering Waves (DirectX 12) that removes the
-Transparency Filter applied to playable characters when the camera gets too
-close. It needs no XXMI/WWMI, no 3DMigoto, and no per-character mod files.
+WuwaTFR is a ReShade add-on for Wuthering Waves (DirectX 12 and DirectX 11)
+that removes the Transparency Filter applied to playable characters when the
+camera gets too close. It needs no XXMI/WWMI, no 3DMigoto, and no
+per-character mod files.
 
 ## Video Demo
 
@@ -46,7 +47,7 @@ full license terms.
 
 ## Requirements
 
-- Wuthering Waves running in DX12 mode on 64-bit Windows.
+- Wuthering Waves on 64-bit Windows, in DX12 or DX11 mode.
 - A working ReShade installation configured to load add-ons.
 
 This project does not prescribe a ReShade version or a game installation path.
@@ -82,8 +83,12 @@ is stored in `WuwaTFR.ini` as `EnableTFR`.
 
 ### Does it work in the DirectX 12 version of the game?
 
-Yes. WuwaTFR only works in DX12 mode, and DLSS and ray tracing are supported
-under DX12. It ignores devices that are not DirectX 12 and does nothing there.
+Yes, and DLSS and ray tracing are supported under DX12. DX11 mode is also
+supported: matching DX11 pixel shaders are patched when the game creates them.
+The DX11 path is newer and its shader coverage is narrower than the DX12 one;
+a character whose shader is not matched keeps the Transparency Filter rather
+than being altered incorrectly. Devices that are neither DirectX 12 nor
+DirectX 11 are ignored.
 
 ### Do I need XXMI, WWMI, or 3DMigoto?
 

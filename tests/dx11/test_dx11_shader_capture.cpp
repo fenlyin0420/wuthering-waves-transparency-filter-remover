@@ -3,7 +3,7 @@
 
 #include "test_check.hpp"
 #include "dev/dx11/dx11_capture_events.hpp"
-#include "dev/dx11/dx11_content_digest.hpp"
+#include "dx11/dx11_content_digest.hpp"
 
 #include <Windows.h>
 #include <d3dcompiler.h>
@@ -19,6 +19,7 @@
 #include <vector>
 
 using namespace wuwa_tfr::dev;
+using namespace wuwa_tfr::dx11;
 using namespace reshade::api;
 
 std::string Read(const std::filesystem::path& path) {

@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 WuwaTFR contributors
 
-#include "dev/dx11/dx11_content_digest.hpp"
+#include "dx11/dx11_content_digest.hpp"
 
 #include <Windows.h>
 #include <bcrypt.h>
 
 #include <limits>
 
-namespace wuwa_tfr::dev {
+namespace wuwa_tfr::dx11 {
 
 std::optional<Dx11ContentDigest> DigestDx11Content(
     std::span<const std::uint8_t> bytes) noexcept {

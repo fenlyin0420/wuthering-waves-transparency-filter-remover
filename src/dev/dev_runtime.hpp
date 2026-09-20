@@ -11,8 +11,6 @@ namespace wuwa_tfr::dev {
 
 extern wuwa_tfr::FadePrimitiveRuntime g_dev_antifade_runtime;
 
-extern thread_local bool g_dev_runtime_internal_pipeline_event;
-
 void InitializeDevRuntime();
 
 void OnInitDevRuntimeDevice(reshade::api::device* owner);

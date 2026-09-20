@@ -12,7 +12,7 @@
 #include <utility>
 #include <vector>
 
-namespace wuwa_tfr::dev {
+namespace wuwa_tfr::dx11 {
 
 class Dx11ReplacementState {
  public:

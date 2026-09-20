@@ -182,6 +182,7 @@ $testTargets = @(
     'trace_submission_presence_tests',
     'complete_dxil_validation_tests',
     'dx11_shader_capture_tests',
+    'dx11_patch_cache_tests',
     'dx11_replacement_state_tests',
     'dxbc_program_tests',
     'dxbc_data_flow_tests',

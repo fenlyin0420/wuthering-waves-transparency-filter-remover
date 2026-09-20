@@ -2,7 +2,7 @@
 // Copyright (C) 2026 WuwaTFR contributors
 
 #include "dev/dx11/dx11_shader_capture.hpp"
-#include "dev/dx11/dx11_content_digest.hpp"
+#include "dx11/dx11_content_digest.hpp"
 
 #include <Windows.h>
 #include <d3dcompiler.h>
@@ -27,7 +27,7 @@ struct SystemCompiler {
 };
 
 std::string Digest(std::span<const std::uint8_t> bytes) {
-  const auto digest = DigestDx11Content(bytes);
+  const auto digest = dx11::DigestDx11Content(bytes);
   if (!digest) throw std::runtime_error("SHA-256 failed");
   constexpr char hex[] = "0123456789abcdef";
   std::string result;

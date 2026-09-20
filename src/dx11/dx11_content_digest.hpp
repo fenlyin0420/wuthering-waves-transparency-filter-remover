@@ -8,7 +8,7 @@
 #include <optional>
 #include <span>
 
-namespace wuwa_tfr::dev {
+namespace wuwa_tfr::dx11 {
 
 using Dx11ContentDigest = std::array<std::uint8_t, 32>;
 

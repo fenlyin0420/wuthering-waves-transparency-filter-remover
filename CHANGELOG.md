@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- DX11 support in the user-facing build: matching DX11 pixel shaders are
+  patched when the game creates them, and the unmodified shader is retained so
+  the `EnableTFR` toggle can restore it. One toggle covers both backends.
+
 ## v1.1.0 - 2026-08-25
 
 ### Changed

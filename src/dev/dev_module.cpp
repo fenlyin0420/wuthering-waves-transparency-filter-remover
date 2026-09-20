@@ -16,8 +16,9 @@
 #include "dev/dev_overlay.hpp"
 #include "dev/dev_runtime.hpp"
 #include "dev/dx11/dx11_capture_events.hpp"
-#include "dev/dx11/dx11_experimental_runtime.hpp"
+#include "dev/dx11/dx11_replacement_events.hpp"
 #include "dev/diagnostics/dev_diagnostics.hpp"
+#include "dx11/dx11_replacement_runtime.hpp"
 
 extern "C" __declspec(dllexport) const char* NAME =
     "WuwaTFR Dev (diagnostics build)";
@@ -30,13 +31,16 @@ namespace wuwa_tfr::variant {
 void InitializeVariant() {
   dev::InitializeInspectionConfig();
   dev::InitializeDx11Capture();
-  dev::InitializeDx11ExperimentalRuntime();
+  dev::InitializeDx11Replacement();
   dev::InitializeDevRuntime();
+  dev::g_dev_antifade_runtime.set_enabled(ConfigFlag(L"EnableTFR", true));
 }
 
 void RegisterVariantEvents() {
+  // Capture is registered first so it reads the retained original before the
+  // replacement runtime consumes it.
   dev::RegisterDx11CaptureEvents();
-  dev::RegisterDx11ExperimentalRuntimeEvents();
+  dev::RegisterDx11ReplacementEvents();
   dev::RegisterDevEvents();
   dev::RegisterManualCaptureEvents();
   dev::RegisterFadeControlRuntimeEvents();
@@ -49,9 +53,18 @@ void DrawVariantOverlay() {
       "plus read-only diagnostics and trace/capture tools.");
 
   ImGui::Separator();
+  bool enabled = dev::g_dev_antifade_runtime.enabled();
+  if (ImGui::Checkbox("Remove Transparency Filter", &enabled)) {
+    dev::g_dev_antifade_runtime.set_enabled(enabled);
+    dx11::ReplacementRuntime().set_enabled(enabled);
+    SaveConfigFlag(L"EnableTFR", enabled);
+  }
+  ImGui::TextDisabled("One toggle for both backends: DX12 DXIL and DX11 DXBC.");
+
+  ImGui::Separator();
   dev::DrawDx11CaptureOverlay();
   ImGui::Separator();
-  dev::DrawDx11ExperimentalRuntimeOverlay();
+  dev::DrawDx11ReplacementOverlay();
   ImGui::Separator();
   ImGui::Text("DXIL callbacks: %llu",
       static_cast<unsigned long long>(
